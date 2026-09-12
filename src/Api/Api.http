@@ -1,0 +1,6 @@
+@Api_HostAddress = http://localhost:5149
+
+GET {{Api_HostAddress}}/api/cash-session
+Accept: application/json
+
+###
