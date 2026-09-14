@@ -1,5 +1,9 @@
 <Solution>
-  <Folder Name="/Api/">
+  <Folder Name="/src/" />
+  <Folder Name="/src/Api/">
     <Project Path="src/Api/Api.csproj" Id="47b6d7dd-2623-4d94-b13c-48be3c356aa4" />
   </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
 </Solution>
