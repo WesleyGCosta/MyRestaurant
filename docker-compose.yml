@@ -1,6 +1,10 @@
+name: my-restaurant
+
 services:
   api:
     image: ${DOCKER_REGISTRY-}api
     build:
       context: .
       dockerfile: src/Api/Dockerfile
+    container_name: api-restaurant
+    restart: always

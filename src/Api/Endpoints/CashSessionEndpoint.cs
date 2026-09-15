@@ -4,14 +4,14 @@
     {
         public static void MapCashSessionEndpoints(this RouteGroupBuilder group)
         {
-            group.WithTags("CashSession");
+            var cashSession = group.MapGroup("/cash-session").WithTags("CashSession");
 
-            group.MapGet("/", async () =>
+            cashSession.MapGet("/", async () =>
             {
                 return Results.Ok(new { Message = "CashSession endpoint is working!" });
             });
 
-            group.MapPost("/", async () =>
+            cashSession.MapPost("/", async () =>
             {
                 return Results.Ok(new { Message = "CashSession POST endpoint is working!" });
             });
