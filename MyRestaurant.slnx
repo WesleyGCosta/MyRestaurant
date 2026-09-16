@@ -2,10 +2,16 @@
   <Folder Name="/Api/">
     <Project Path="src/Api/Api.csproj" Id="47b6d7dd-2623-4d94-b13c-48be3c356aa4" />
   </Folder>
+  <Folder Name="/Aplication/">
+    <Project Path="src/Aplication/Aplication.csproj" Id="1a7c1386-6282-47a8-b26f-bea21420381c" />
+  </Folder>
   <Folder Name="/Domain/">
     <Project Path="src/Domain/Domain.csproj" Id="710c101f-8aa7-4d63-bf82-1ff2e8a45ea1" />
   </Folder>
-  <Folder Name="/Testes/">
+  <Folder Name="/Infra/">
+    <Project Path="src/Infra/Infra.csproj" Id="ab85f0ca-0aa7-4863-a14a-5b9c4ca96b84" />
+  </Folder>
+  <Folder Name="/Tests/">
     <Project Path="Tests/Tests.csproj" Id="29de7971-ad21-46bf-a4a6-a95dadb8a6f3" />
   </Folder>
   <Project Path="docker-compose.dcproj">
