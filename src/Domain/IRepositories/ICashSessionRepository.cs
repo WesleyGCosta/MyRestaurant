@@ -6,6 +6,6 @@ namespace Domain.IRepositories
     {
         Task<CashSession?> GetOpenSessionAsync();
         Task AddAsync(CashSession cashSession);
-        Task UpdateAsync(CashSession cashSession);
+        void Update(CashSession cashSession);
     }
 }

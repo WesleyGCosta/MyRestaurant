@@ -1,0 +1,16 @@
+﻿using Aplication.Interface;
+using Aplication.Services;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Aplication
+{
+    public static class DependencyInjection
+    {
+        public static IServiceCollection AddAplication(this IServiceCollection services)
+        {
+            services.AddScoped<ICashSessionService, CashSessionService>();
+
+            return services;
+        }
+    }
+}

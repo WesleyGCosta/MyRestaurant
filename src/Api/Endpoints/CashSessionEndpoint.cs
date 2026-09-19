@@ -1,4 +1,6 @@
-﻿using Domain.Entities;
+﻿using Aplication.Interface;
+using Aplication.Requests;
+using Domain.Entities;
 using Infra.Contexts;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,15 +17,13 @@ namespace Api.Endpoints
                 return Results.Ok(await dataContext.CashSessions.ToListAsync());
             });
 
-            cashSession.MapPost("/", async (DataContext dataContext) =>
+            cashSession.MapPost("/open", async (ICashSessionService cashSessionService, OpenCashSessionRequest request) =>
             {
 
                 var casshSession = new CashSession(Guid.CreateVersion7(), 100);
-                dataContext.CashSessions.Add(casshSession);
-                await dataContext.SaveChangesAsync();
+                var result = await cashSessionService.OpenCashSessionAsync(Guid.CreateVersion7(), request);
 
-
-                return Results.Ok(casshSession);
+                return Results.Ok(result);
             });
         }
     }
