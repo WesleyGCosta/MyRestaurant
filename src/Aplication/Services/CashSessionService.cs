@@ -1,5 +1,7 @@
 ﻿using Aplication.Interface;
-using Aplication.Requests;
+using Aplication.Mappings;
+using Aplication.Models.Requests;
+using Aplication.Models.Responses;
 using Domain.Common;
 using Domain.Entities;
 using Domain.IRepositories;
@@ -11,17 +13,26 @@ namespace Aplication.Services
         private readonly ICashSessionRepository _cashSessionRepository = cashSessionRepository;
         private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
-        public Task CloseCashSessionAsync(Guid userId, decimal closingAmount)
+        public async Task<Result<CashSessionCloseResponse>>  CloseCashSessionAsync(Guid userId, decimal closingAmount)
         {
-            throw new NotImplementedException();
+            var openSession = await _cashSessionRepository.GetOpenSessionAsync();
+
+            if (openSession is null)
+                return Result<CashSessionCloseResponse>.Failure("Não existe uma sessão de caixa aberta.");
+
+            openSession.CloseSession(userId, closingAmount);
+
+            _cashSessionRepository.Update(openSession);
+            await _unitOfWork.CommitAsync();
+            return Result<CashSessionCloseResponse>.Success(openSession.ToCashSessionCloseResponse());
         }
 
-        public async Task<Result<CashSession>> OpenCashSessionAsync(Guid userId, OpenCashSessionRequest openCashSessionRequest)
+        public async Task<Result<CashSessionOpenResponse>> OpenCashSessionAsync(Guid userId, OpenCashSessionRequest openCashSessionRequest)
         {
             var openSession = await _cashSessionRepository.GetOpenSessionAsync();
 
             if(openSession is not null)
-                return Result<CashSession>.Failure("Já existe uma sessão de caixa aberta.");
+                return Result<CashSessionOpenResponse>.Failure("Já existe uma sessão de caixa aberta.");
 
             var cashSession = new CashSession(
                 userId,
@@ -30,7 +41,7 @@ namespace Aplication.Services
 
             await _cashSessionRepository.AddAsync(cashSession);
             await _unitOfWork.CommitAsync();
-            return Result<CashSession>.Success(cashSession);
+            return Result<CashSessionOpenResponse>.Success(cashSession.ToCashSessionOpenResponse());
         }
     }
 }

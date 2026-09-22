@@ -1,12 +1,12 @@
-﻿using Aplication.Requests;
+﻿using Aplication.Models.Requests;
+using Aplication.Models.Responses;
 using Domain.Common;
-using Domain.Entities;
 
 namespace Aplication.Interface
 {
     public interface ICashSessionService
     {
-        Task<Result<CashSession>> OpenCashSessionAsync(Guid userId, OpenCashSessionRequest openCashSessionRequest);
-        Task CloseCashSessionAsync(Guid userId, decimal closingAmount);
+        Task<Result<CashSessionOpenResponse>> OpenCashSessionAsync(Guid userId, OpenCashSessionRequest openCashSessionRequest);
+        Task<Result<CashSessionCloseResponse>> CloseCashSessionAsync(Guid userId, decimal closingAmount);
     }
 }

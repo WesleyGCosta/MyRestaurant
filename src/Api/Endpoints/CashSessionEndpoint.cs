@@ -1,8 +1,6 @@
 ﻿using Aplication.Interface;
-using Aplication.Requests;
+using Aplication.Models.Requests;
 using Domain.Entities;
-using Infra.Contexts;
-using Microsoft.EntityFrameworkCore;
 
 namespace Api.Endpoints
 {
@@ -12,18 +10,23 @@ namespace Api.Endpoints
         {
             var cashSession = group.MapGroup("/cash-session").WithTags("CashSession");
 
-            cashSession.MapGet("/", async (DataContext dataContext) =>
-            {
-                return Results.Ok(await dataContext.CashSessions.ToListAsync());
-            });
-
             cashSession.MapPost("/open", async (ICashSessionService cashSessionService, OpenCashSessionRequest request) =>
             {
-
                 var casshSession = new CashSession(Guid.CreateVersion7(), 100);
                 var result = await cashSessionService.OpenCashSessionAsync(Guid.CreateVersion7(), request);
 
-                return Results.Ok(result);
+                return result.IsSucess
+                     ? Results.Ok(result.Data)
+                     : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest);
+            });
+
+            cashSession.MapPut("/close", async (ICashSessionService cashSessionService, OpenCashSessionRequest request) =>
+            {
+                var result = await cashSessionService.CloseCashSessionAsync(Guid.CreateVersion7(), request.OpeningAmount);
+
+                return result.IsSucess
+                     ? Results.Ok(result.Data)
+                     : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest);
             });
         }
     }
