@@ -1,6 +1,6 @@
 ﻿using Domain.Entities;
 
-namespace Domain.IRepositories
+namespace Domain.Interfaces
 {
     public interface ICashSessionRepository
     {

@@ -4,7 +4,7 @@ using Aplication.Models.Requests;
 using Aplication.Models.Responses;
 using Domain.Common;
 using Domain.Entities;
-using Domain.IRepositories;
+using Domain.Interfaces;
 
 namespace Aplication.Services
 {

@@ -8,14 +8,14 @@ namespace Api.Endpoints
     {
         public static void MapCashSessionEndpoints(this RouteGroupBuilder group)
         {
-            var cashSession = group.MapGroup("/cash-session").WithTags("CashSession");
+            var cashSession = group.MapGroup("/cash-sessions").WithTags("CashSession");
 
             cashSession.MapPost("/open", async (ICashSessionService cashSessionService, OpenCashSessionRequest request) =>
             {
                 var casshSession = new CashSession(Guid.CreateVersion7(), 100);
                 var result = await cashSessionService.OpenCashSessionAsync(Guid.CreateVersion7(), request);
 
-                return result.IsSucess
+                return result.IsSuccess
                      ? Results.Ok(result.Data)
                      : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest);
             });
@@ -24,7 +24,7 @@ namespace Api.Endpoints
             {
                 var result = await cashSessionService.CloseCashSessionAsync(Guid.CreateVersion7(), request.OpeningAmount);
 
-                return result.IsSucess
+                return result.IsSuccess
                      ? Results.Ok(result.Data)
                      : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest);
             });

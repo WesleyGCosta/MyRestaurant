@@ -6,7 +6,7 @@ namespace Infra.Contexts
     public class DataContext(DbContextOptions<DataContext> options) : DbContext(options)
     {
         public DbSet<CashSession> CashSessions { get; set; }
-
+        public DbSet<Table> Tables { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -1,5 +1,5 @@
 ﻿using Aplication.Interface;
-using Domain.IRepositories;
+using Domain.Interfaces;
 using Infra.Contexts;
 using Infra.Persistences;
 using Microsoft.EntityFrameworkCore;
@@ -12,10 +12,10 @@ namespace Infra
         public static IServiceCollection AddInfra(this IServiceCollection services)
         {
             services.AddScoped<ICashSessionRepository, CashSessionRepository>();
+            services.AddScoped<ITableRepository, TableRepository>();
 
+            services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
             services.AddScoped<IUnitOfWork, UnitOfWork>();
-
-
            
             return services;
         }

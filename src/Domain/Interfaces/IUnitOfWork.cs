@@ -1,4 +1,4 @@
-﻿namespace Aplication.Interface
+﻿namespace Domain.Interfaces
 {
     public interface IUnitOfWork
     {

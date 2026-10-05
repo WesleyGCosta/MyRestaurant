@@ -1,27 +1,26 @@
-﻿using Domain.Entities;
-using Domain.IRepositories;
-using Infra.Contexts;
-using Microsoft.EntityFrameworkCore;
+﻿using Aplication.Interface;
+using Domain.Entities;
+using Domain.Interfaces;
 
 namespace Infra.Persistences
 {
-    internal class CashSessionRepository(DataContext dataContext) : ICashSessionRepository
+    internal class CashSessionRepository(IBaseRepository<CashSession> baseRepository) : ICashSessionRepository
     {
-        private readonly DataContext _dataContext = dataContext;
+        private readonly IBaseRepository<CashSession> _baseRepository = baseRepository;
 
         public async Task AddAsync(CashSession cashSession)
         {
-            await _dataContext.CashSessions.AddAsync(cashSession);
+            await _baseRepository.AddAsync(cashSession);
         }
 
         public async Task<CashSession?> GetOpenSessionAsync()
         {
-            return await _dataContext.CashSessions.FirstOrDefaultAsync(x => x.ClosedAt == null);
+            return await _baseRepository.GetAsync(x => x.ClosedAt == null);
         }   
 
         public void Update(CashSession cashSession)
         {
-            _dataContext.CashSessions.Update(cashSession);
+            _baseRepository.Update(cashSession);
         }   
     }
 }

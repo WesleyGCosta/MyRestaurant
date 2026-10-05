@@ -45,5 +45,6 @@ app.UseHttpsRedirection();
 
 var api = app.MapGroup("/api");
 api.MapCashSessionEndpoints();
+api.MapTableEndpoints();
 
-app.Run();
+await app.RunAsync();
