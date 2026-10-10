@@ -8,6 +8,8 @@ namespace Aplication
     {
         public static IServiceCollection AddAplication(this IServiceCollection services)
         {
+            services.AddScoped<IAuthService, AuthService>();
+
             services.AddScoped<ICashSessionService, CashSessionService>();
             services.AddScoped<ITableService, TableService>();
 

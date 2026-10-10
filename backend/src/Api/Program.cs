@@ -1,15 +1,17 @@
 using Api.Endpoints;
+using Aplication;
+using Aplication.Settings;
+using Infra;
 using Infra.Contexts;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
-using Infra;
-using Aplication;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext(builder.Configuration.GetConnectionString("DefaultConnection"));
+builder.Services.AddOptions<JwtSettings>().Bind(builder.Configuration.GetSection(JwtSettings.SectionName)).ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddDbContexts(builder.Configuration.GetConnectionString("DefaultConnection")).AddConfigIdentityCore();
 builder.Services.AddAplication();
 builder.Services.AddInfra();
 
@@ -34,17 +36,17 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
     using var scope = app.Services.CreateScope();
 
-    var context = scope.ServiceProvider
-        .GetRequiredService<DataContext>();
-
-    context.Database.Migrate();
+    scope.ServiceProvider.GetRequiredService<DataContext>().Database.Migrate();
+    scope.ServiceProvider.GetRequiredService<IdentityContext>().Database.Migrate();
 
 }
 
 app.UseHttpsRedirection();
 
 var api = app.MapGroup("/api");
+api.MapAuthEndpoints();
 api.MapCashSessionEndpoints();
 api.MapTableEndpoints();
+
 
 await app.RunAsync();

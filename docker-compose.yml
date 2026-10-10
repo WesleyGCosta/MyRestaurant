@@ -14,6 +14,10 @@ services:
       db:
         condition: service_healthy
     environment:
+        JWT__KEY: ${JWT_KEY}
+        JWT__ISSUER: ${JWT_ISSUER}
+        JWT__AUDIENCE: ${JWT_AUDIENCE}
+        JWT__EXPIREMINUTES: ${JWT_EXPIRATION_IN_MINUTES}
         CONNECTIONSTRINGS__DEFAULTCONNECTION: "Host=db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};Maximum Pool Size=50;Command Timeout=30;Include Error Detail=false;Application Name=my_restaurant_pi"
 
   db:
