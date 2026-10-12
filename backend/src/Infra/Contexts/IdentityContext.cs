@@ -1,17 +1,18 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infra.Contexts
 {
-    public class IdentityContext(DbContextOptions<IdentityContext> options) : IdentityDbContext<IdentityUser<Guid>, IdentityRole<Guid>, Guid>(options)
+    public class IdentityContext(DbContextOptions<IdentityContext> options) : IdentityDbContext<User, Role, Guid>(options)
     {
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
 
-            builder.Entity<IdentityUser<Guid>>().ToTable("users");
-            builder.Entity<IdentityRole<Guid>>().ToTable("roles");
+            builder.Entity<User>().ToTable("users");
+            builder.Entity<Role> ().ToTable("roles");
             builder.Entity<IdentityUserRole<Guid>>().ToTable("user_roles");
             builder.Entity<IdentityUserClaim<Guid>>().ToTable("user_claims");
             builder.Entity<IdentityUserLogin<Guid>>().ToTable("user_logins");

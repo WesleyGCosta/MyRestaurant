@@ -1,4 +1,5 @@
 ﻿using Aplication.Interface;
+using Domain.Entities;
 using Domain.Interfaces;
 using Infra.Contexts;
 using Infra.Persistences;
@@ -39,8 +40,8 @@ namespace Infra
 
         public static IServiceCollection AddConfigIdentityCore(this IServiceCollection services)
         {
-            services.AddIdentityCore<IdentityUser<Guid>>()
-                .AddRoles<IdentityRole<Guid>>()
+            services.AddIdentityCore<User>()
+                .AddRoles<Role>()
                 .AddEntityFrameworkStores<IdentityContext>();
 
             return services;

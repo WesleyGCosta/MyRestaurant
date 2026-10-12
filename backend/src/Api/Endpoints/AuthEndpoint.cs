@@ -15,6 +15,14 @@ namespace Api.Endpoints
                     ? Results.Ok(result.Data)
                     : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status401Unauthorized);
             });
+
+            authGroup.MapPost("/register", async (RegisterRequest request, IAuthService service) =>
+            {
+                var result = await service.RegisterAsync(request);
+                return result.IsSuccess
+                    ? Results.Ok(result.Data)
+                    : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest);
+            });
         }
     }
 }

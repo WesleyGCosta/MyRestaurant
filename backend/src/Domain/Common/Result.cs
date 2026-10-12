@@ -13,5 +13,6 @@
 
         public static Result<T> Success(T? data) => new(true, string.Empty, data);
         public static Result<T> Failure(string message) => new(false, message, default);
+        public static Result<T> Failure(IEnumerable<string> messages) => new(false, string.Join(", ", messages), default);
     }
 }

@@ -2,6 +2,7 @@
 {
     public record LoginResponse(
         string Token,
-        DateTime Expiration
+        int ExpirationInMinutes,
+        string RefreshToken
     );
 }

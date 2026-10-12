@@ -8,7 +8,7 @@ namespace Api.Endpoints
     {
         public static void MapCashSessionEndpoints(this RouteGroupBuilder group)
         {
-            var cashSession = group.MapGroup("/cash-sessions").WithTags("CashSession");
+            var cashSession = group.MapGroup("/cash-sessions").WithTags("CashSession").RequireAuthorization();
 
             cashSession.MapPost("/open", async (ICashSessionService cashSessionService, OpenCashSessionRequest request) =>
             {

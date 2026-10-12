@@ -7,7 +7,7 @@ namespace Api.Endpoints
     {
         public static void MapTableEndpoints(this RouteGroupBuilder group)
         {
-            var tableGroup = group.MapGroup("/tables").WithTags("Tables");
+            var tableGroup = group.MapGroup("/tables").WithTags("Tables").RequireAuthorization();
 
             tableGroup.MapGet("/", async (ITableService service) =>
             {

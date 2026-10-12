@@ -1,10 +1,14 @@
+using Api;
 using Api.Endpoints;
 using Aplication;
 using Aplication.Settings;
 using Infra;
 using Infra.Contexts;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,17 +18,8 @@ builder.Services.AddOptions<JwtSettings>().Bind(builder.Configuration.GetSection
 builder.Services.AddDbContexts(builder.Configuration.GetConnectionString("DefaultConnection")).AddConfigIdentityCore();
 builder.Services.AddAplication();
 builder.Services.AddInfra();
-
-builder.Services.AddProblemDetails(options =>
-{
-    options.CustomizeProblemDetails = context =>
-    {
-        if (context.ProblemDetails.Title == "One or more validation errors occurred.")
-        {
-            context.ProblemDetails.Title = "Um ou mais erros de validação ocorreram.";
-        }
-    };
-});
+builder.Services.AddAuthApi(builder.Configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>());
+builder.Services.AddConfigProblemDetails();
 
 builder.Services.AddValidation();
 
@@ -42,6 +37,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 var api = app.MapGroup("/api");
 api.MapAuthEndpoints();
