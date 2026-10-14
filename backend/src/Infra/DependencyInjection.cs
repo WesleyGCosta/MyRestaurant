@@ -3,6 +3,7 @@ using Domain.Entities;
 using Domain.Interfaces;
 using Infra.Contexts;
 using Infra.Persistences;
+using Infra.Seeds;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,7 +18,10 @@ namespace Infra
             services.AddScoped<ITableRepository, TableRepository>();
 
             services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
+            services.AddScoped<IIdentityTransactionManager, IdentityTransactionManager>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            services.AddScoped<IdentitySeeder>();
 
             return services;
         }
@@ -45,6 +49,7 @@ namespace Infra
                 .AddEntityFrameworkStores<IdentityContext>();
 
             return services;
-        } 
+        }
+
     }
 }

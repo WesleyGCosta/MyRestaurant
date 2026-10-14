@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Infra.Migrations.Data
 {
     /// <inheritdoc />
-    public partial class Initial : Migration
+    public partial class InitialDataContext : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

@@ -1,6 +1,9 @@
 ﻿using Api.Helpers;
+using Api.Identity;
+using Aplication.Interface;
 using Aplication.Settings;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
@@ -23,20 +26,29 @@ namespace Api
             return services;
         }
 
-        public static IServiceCollection AddAuthApi(this IServiceCollection services, JwtSettings? jwtSettings)
+        public static IServiceCollection AddAuthApi(this IServiceCollection services)
         {
-            services.AddAuthentication(options =>
-            {
-                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-            })
-            .AddJwtBearer(options =>
-            {
-                options.TokenValidationParameters = JwtHelpers.GetTokenValidationParameters(jwtSettings!);
-            });
+            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
+
+            services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+                .Configure<IOptions<JwtSettings>>((options, jwt) =>
+                {
+                    options.TokenValidationParameters = JwtHelpers.GetTokenValidationParameters(jwt.Value);
+                });
 
             services.AddAuthorization();
             return services;
         }
+
+        public static IServiceCollection AddApi(this IServiceCollection services)
+        {
+            services.AddHttpContextAccessor();
+            services.AddScoped<ICurrentUser, CurrentUser>();
+
+            services.AddAuthApi();
+            services.AddConfigProblemDetails();
+            return services;
+        }
+
     }
 }

@@ -3,8 +3,10 @@
 namespace Aplication.Models.Requests.Auth
 {
     public record RegisterRequest(
-        [Required(ErrorMessage = "O nome de usuário é obrigatório.")]
-        string UserName,
+        [Required(ErrorMessage = "O nome é obrigatório.")]
+        string Fistname,
+        [Required(ErrorMessage = "O sobrenome é obrigatório.")]
+        string Lastname,
         [Required(ErrorMessage = "O email é obrigatório.")]
         [EmailAddress(ErrorMessage = "O email fornecido não é válido.")]
         string Email,

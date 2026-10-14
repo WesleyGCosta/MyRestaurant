@@ -1,8 +1,8 @@
 ﻿namespace Aplication.Models.Responses
 {
     public record LoginResponse(
+        string Name,
         string Token,
-        int ExpirationInMinutes,
-        string RefreshToken
+        DateTime ExpiresAt
     );
 }

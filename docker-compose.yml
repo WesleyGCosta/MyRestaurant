@@ -14,6 +14,8 @@ services:
       db:
         condition: service_healthy
     environment:
+        ADMINSEED__EMAIL: ${ADMINSEED_EMAIL}
+        ADMINSEED__PASSWORD: ${ADMINSEED_PASSWORD}
         JWT__KEY: ${JWT_KEY}
         JWT__ISSUER: ${JWT_ISSUER}
         JWT__AUDIENCE: ${JWT_AUDIENCE}
