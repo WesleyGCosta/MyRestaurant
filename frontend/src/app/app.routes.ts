@@ -1,12 +1,11 @@
 import { Routes } from '@angular/router';
-import { AuthLayout } from './layouts/auth-layout/auth-layout';
 
 export const routes: Routes = [
     {
-        path: "",
-        component: AuthLayout,
-        children: [
-
-        ]
+        path: "auth",
+        loadComponent: () => import('./layouts/auth/auth-layout.component')
+            .then(l => l.AuthLayoutComponent),
+        loadChildren: () => import('./features/auth/auth.route')
+            .then(l => l.AUTH_ROUTES)
     },
 ];

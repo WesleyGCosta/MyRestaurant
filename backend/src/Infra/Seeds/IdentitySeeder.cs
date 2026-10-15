@@ -3,8 +3,6 @@ using Domain.Entities;
 using Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
-using System;
-using System.Collections.Generic;
 using System.Text;
 
 namespace Infra.Seeds
@@ -23,14 +21,14 @@ namespace Infra.Seeds
             }
 
             var admins = await userManager.GetUsersInRoleAsync(nameof(ERole.Admin));
-            if (admins.Any())
+            if (admins.Count > 0)
                 return;
 
             var settings = adminSeedSettings.Value;
 
             var admin = new User(
-                    "Admin",
-                    "User",
+                    "Administrador",
+                    "Sistema",
                     settings.Email
                 );
 
@@ -39,9 +37,8 @@ namespace Infra.Seeds
             {
                 var errors = new StringBuilder();
                 foreach (var error in result.Errors)
-                {
                     errors.AppendLine(error.Description);
-                }
+
                 throw new ArgumentException($"Falha ao criar usuário admin: {errors.ToString()}");
             }
 

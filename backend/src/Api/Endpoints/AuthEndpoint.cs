@@ -1,5 +1,6 @@
 ﻿using Aplication.Interface;
 using Aplication.Models.Requests.Auth;
+using Domain.Enums;
 
 namespace Api.Endpoints
 {
@@ -22,7 +23,7 @@ namespace Api.Endpoints
                 return result.IsSuccess
                     ? Results.Ok(result.Data)
                     : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest);
-            });
+            }).RequireAuthorization(nameof(ERole.Admin));
         }
     }
 }

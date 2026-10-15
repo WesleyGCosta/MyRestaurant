@@ -49,6 +49,10 @@ namespace Aplication.Services
             if(userExisting is not null)
                 return Result<User>.Failure("Email já está em uso.");
 
+
+            if (_currentUser.IsInRole(ERole.Admin))
+                return Result<User>.Failure("Você não tem permissão para realizar essa ação.");
+
             return await _identityTransactionManager.ExecuteAsync(async () =>
             {
                 var user = new User(request.Fistname, request.Lastname, request.Email);

@@ -9,7 +9,13 @@
   "projects": {
     "my-restaurant-web": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": {
+          "@schematics/angular:component": {
+            "style": "scss",
+            "flat": true,
+            "type": "component"
+          }
+        },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -26,7 +32,7 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.scss"
             ]
           },
           "configurations": {
