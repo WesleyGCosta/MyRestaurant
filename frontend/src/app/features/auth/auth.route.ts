@@ -1,10 +1,9 @@
 
+import { LoginComponent } from "./pages/login/login.component";
+
 
 export const AUTH_ROUTES = [
     {
-        path: 'login',
-        loadComponent: () =>
-            import("./pages/admin/admin.component")
-                .then(t => t.AdminComponent)
+        path: 'login', component: LoginComponent
     }
 ]

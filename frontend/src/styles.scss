@@ -1,1 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
+@use './styles/variables' as *;
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+h1 {
+  font-size: $heading-1-size;
+}
+
+h2 {
+  font-size: $heading-2-size;
+}
+
+h3 {
+  font-size: $heading-3-size;
+}
+
+h4 {
+  font-size: $heading-4-size;
+}
+
+h5 {
+  font-size: $heading-5-size;
+}
+
+body{
+    background-color: $app-bg;
+    color: $text-primary;
+}
