@@ -1,6 +1,11 @@
 @use 'variables' as *; 
 
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: none;
+}
 
-body{
-    background-color: $text-color;
+html{
+    font-size: 62.5%;
 }
