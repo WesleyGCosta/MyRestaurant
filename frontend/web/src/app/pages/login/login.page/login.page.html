@@ -11,7 +11,7 @@
       <app-input
         label="Email"
         id="email"
-        placeholder="Digite seu email"
+        placeholder="seu.email@restaurante.com"
         [formField]="f.email"
       ></app-input>
 
@@ -26,9 +26,11 @@
         label="Manter conectado neste dispositivo"
         id="remember"
         type="checkbox"
-        placeholder="Digite sua senha"
-        [formField]="f.password"
+        placeholder=""
+        [formField]="f.remember"
       ></app-input>
+
+      <app-button text="Entrar no sistema"></app-button>
     </div>
 
     <div class="card-login-footer"></div>

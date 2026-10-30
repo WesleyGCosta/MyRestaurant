@@ -12,20 +12,19 @@
     class="input-checkbox"
   />
 } @else {
-  <div class="input-group" [class.invalid]="showErrors()">
-    <input
-      [id]="id()"
-      [type]="type()"
-      [value]="value()"
-      [placeholder]="placeholder()"
-      [disabled]="disabled()"
-      (input)="value.set($any($event.target).value)"
-      (blur)="touched.set(true)"
-    />
-    @if (showErrors()) {
-      @for (error of errors(); track error.kind) {
-        <span class="text-danger">{{ error.message ?? error.kind }}</span>
-      }
+  <input
+    [id]="id()"
+    [type]="type()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    (input)="value.set($any($event.target).value)"
+    (blur)="touched.set(true)"
+    [class.invalid]="showErrors()"
+  />
+  @if (showErrors()) {
+    @for (error of errors(); track error.kind) {
+      <span class="text-danger">{{ error.message ?? error.kind }}</span>
     }
-  </div>
+  }
 }

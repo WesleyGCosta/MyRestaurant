@@ -11,7 +11,7 @@ import { FormValueControl, ValidationError } from '@angular/forms/signals';
 })
 export class InputComponent implements FormValueControl<string> {
   // obrigatório
-  readonly value = model<string>('');
+  readonly value = model<any>();
 
   // opcionais, preenchidos pelo [field]
   readonly touched = model<boolean>(false);
