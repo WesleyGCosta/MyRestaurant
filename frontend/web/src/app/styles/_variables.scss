@@ -86,7 +86,34 @@ $line-height-relaxed: 1.75;
 
 
 // ========================================
+// Botões
+// ========================================
+
+$button-height-sm: 32px;
+$button-height-md: 40px;
+$button-height-lg: 48px;
+
+$button-font-size-sm: 12px;
+$button-font-size-md: 14px;
+$button-font-size-lg: 16px;
+
+$button-padding-x-sm: 12px;
+$button-padding-x-md: 16px;
+$button-padding-x-lg: 24px;
+
+// ========================================
 // Bordas
 // ========================================
 
-$border-radius: 8px
+$border-radius: 6px;
+
+
+
+// ========================================
+// Sombras
+// ========================================
+
+// Sombra padrão para cards, modais e elementos elevados.
+$shadow-md: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+

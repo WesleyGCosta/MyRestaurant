@@ -1,1 +1,36 @@
-<h1>Tela de login</h1>
+<div class="card-login">
+  <div class="card-login-header">
+    <div class="card-login-logo">
+      <img src="/assets/logos/logo-horizontal.png" alt="logo" />
+    </div>
+    <div class="card-login-title">
+      <h2>Tela de login</h2>
+      <span>Entre com seu e-mail e senha cadastrados para acessar o sistema</span>
+    </div>
+    <div class="card-login-body">
+      <app-input
+        label="Email"
+        id="email"
+        placeholder="Digite seu email"
+        [formField]="f.email"
+      ></app-input>
+
+      <app-input
+        label="Senha"
+        id="password"
+        placeholder="Digite sua senha"
+        [formField]="f.password"
+      ></app-input>
+
+      <app-input
+        label="Manter conectado neste dispositivo"
+        id="remember"
+        type="checkbox"
+        placeholder="Digite sua senha"
+        [formField]="f.password"
+      ></app-input>
+    </div>
+
+    <div class="card-login-footer"></div>
+  </div>
+</div>
