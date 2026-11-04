@@ -12,6 +12,32 @@
     color: $text-primary;
   }
 
+  .input-group{
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    app-icon{
+      position: absolute;
+      left: 12px;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .input-field{
+      width: 100%;
+      padding: 0 12px;
+    }
+
+    &.has-icon{
+      .input-field{
+        padding-left: 38px;
+      }
+    }
+  }
+
   input {
     width: 100%;
     height: 40px;

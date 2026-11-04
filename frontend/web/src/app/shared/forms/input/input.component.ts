@@ -1,19 +1,18 @@
 
 import { Component, computed, input, model } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
+import { IconComponent } from '@app/shared/icon/icon.component';
 
 
 @Component({
-  imports: [],
+  imports: [IconComponent],
   selector: 'app-input',
   styleUrl: './input.component.scss',
   templateUrl: './input.component.html',
 })
 export class InputComponent implements FormValueControl<string> {
-  // obrigatório
   readonly value = model<any>();
 
-  // opcionais, preenchidos pelo [field]
   readonly touched = model<boolean>(false);
   readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);
   readonly invalid = input<boolean>(false);
@@ -24,6 +23,7 @@ export class InputComponent implements FormValueControl<string> {
   readonly id = input.required<string>();
   readonly placeholder = input.required<string>();
   readonly type = input<'text' | 'email' | 'password' | "checkbox">('text');
+  readonly icon = input<string>();
 
   protected showErrors() {
     return this.touched() && this.invalid();
