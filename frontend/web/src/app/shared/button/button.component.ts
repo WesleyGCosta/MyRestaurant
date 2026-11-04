@@ -1,7 +1,8 @@
 import { Component, input, output } from '@angular/core';
+import { IconComponent } from '../icon/icon.component';
 
 @Component({
-  imports: [],
+  imports: [IconComponent],
   selector: 'app-button',
   styleUrl: './button.component.scss',
   templateUrl: './button.component.html',
@@ -10,6 +11,7 @@ export class ButtonComponent {
   text = input.required<string>();
   loading = input<boolean>(false);
   textLoading = input<string>("Carregando...");
+  icon = input<string>();
 
   clicked = output<Event>();
 

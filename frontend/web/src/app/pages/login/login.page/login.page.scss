@@ -7,30 +7,33 @@
     align-items: center;
     justify-content: center;
 
-    .card-login{
+    .card-login {
         width: 522px;
         height: 532px;
         padding: 20px 40px;
         background-color: $card-bg;
         border-radius: $border-radius;
         box-shadow: $shadow-md;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
 
-        .card-login-header{
+        .card-login-header {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 16px;
 
-            img{
+            img {
                 width: 200px;
             }
 
-            .card-login-title{
+            .card-login-title {
                 width: 100%;
             }
         }
 
-        .card-login-body{
+        .card-login-body {
             width: 100%;
             display: flex;
             flex-direction: column;

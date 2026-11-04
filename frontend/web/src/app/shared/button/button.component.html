@@ -1,1 +1,7 @@
-<button type="button" (click)="clicked.emit($event)">{{ text() }}</button>
+<button type="button" (click)="clicked.emit($event)">
+  @if (icon(); as iconName) {
+    <app-icon icon="login" alt="icon" [size]="18"></app-icon>
+  }
+
+  {{ text() }}
+</button>
