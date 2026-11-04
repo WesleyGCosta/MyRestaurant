@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
+import { IconComponent } from '../icons/icon.component';
 
 @Component({
   imports: [IconComponent],

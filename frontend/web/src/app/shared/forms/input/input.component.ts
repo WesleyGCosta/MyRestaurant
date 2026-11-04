@@ -1,7 +1,7 @@
 
 import { Component, computed, input, model } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
-import { IconComponent } from '@app/shared/icon/icon.component';
+import { IconComponent } from '@app/shared/icons/icon.component';
 
 
 @Component({
