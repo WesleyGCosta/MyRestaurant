@@ -21,6 +21,14 @@ builder.Services.AddInfra();
 builder.Services.AddApi();
 builder.Services.AddValidation();
 
+builder.Services.AddCors(opt =>
+{
+    opt.AddPolicy("Angular", policy => policy
+        .WithOrigins(builder.Configuration.GetSection("CORS:ORIGIN").Get<string>()!)
+        .AllowAnyHeader()
+        .AllowAnyMethod());
+});
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -39,6 +47,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("Angular");
 
 app.UseAuthentication();
 app.UseAuthorization();
