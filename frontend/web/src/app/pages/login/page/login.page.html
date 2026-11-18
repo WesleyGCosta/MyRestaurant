@@ -20,6 +20,7 @@
     <app-input
       label="Senha"
       id="password"
+      type="password"
       placeholder="Digite sua senha"
       [formField]="f.password"
       icon="visibility"
@@ -34,6 +35,12 @@
     ></app-input>
   </div>
   <div class="card-login-footer">
-    <app-button text="Entrar no sistema" icon="login"></app-button>
+    <app-button
+      [loading]="loading()"
+      [disabled]="loading()"
+      text="Entrar no sistema"
+      icon="login"
+      (clicked)="submit()"
+    ></app-button>
   </div>
 </div>

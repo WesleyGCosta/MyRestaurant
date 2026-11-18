@@ -10,11 +10,6 @@
     "MyRestaurantWeb": {
       "projectType": "application",
       "schematics": {
-        "@schematics/angular:component": {
-          "type": "component",
-          "style": "scss",
-          "skipTests": true
-        },
         "@schematics/angular:class": {
           "skipTests": true
         },

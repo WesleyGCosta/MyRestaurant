@@ -12,6 +12,7 @@ export class ButtonComponent {
   loading = input<boolean>(false);
   textLoading = input<string>("Carregando...");
   icon = input<string>();
+  disabled = input<boolean>(false);
 
   clicked = output<Event>();
 
