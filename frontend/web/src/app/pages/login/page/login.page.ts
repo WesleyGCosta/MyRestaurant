@@ -4,7 +4,7 @@ import { LoginRequest, LoginSchema } from '../model/login-request';
 import { form, FormField } from '@angular/forms/signals';
 import { ButtonComponent } from '@app/shared/button/button.component';
 import { AuthService } from '@app/core/services/auth.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, firstValueFrom } from 'rxjs';
 import { ToastsService } from '@app/core/services/toasts.service';
 import { ProblemDetails } from '@app/core/models/problem.details';
@@ -20,6 +20,7 @@ export class LoginPage {
   private readonly authService = inject(AuthService);
   private readonly toatsService = inject(ToastsService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   private readonly model = signal<LoginRequest>({ email: '', password: '', remember: false });
   protected readonly f = form(this.model, LoginSchema);
@@ -38,6 +39,9 @@ export class LoginPage {
     ).subscribe({
       next: (data) => {
         this.authService.saveToken(data)
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+
+        void this.router.navigateByUrl(returnUrl || '/dashboard');
       },
       error: (response) => {
         const problemDetails = response.error as ProblemDetails;
