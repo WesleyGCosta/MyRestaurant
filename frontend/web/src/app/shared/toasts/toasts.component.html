@@ -1,6 +1,6 @@
 @for (toast of toasts(); track toast.id) {
   <div class="toasts" [class]="toast.type">
-    <span>Teste de mensagem</span>
+    <span>{{ toast.message }}</span>
     <button type="button" aria-label="Fechar" (click)="remove(toast.id)">
       <app-icon icon="close"></app-icon>
     </button>

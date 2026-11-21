@@ -3,10 +3,11 @@ import { InputComponent } from '@app/shared/forms/input/input.component';
 import { LoginRequest, LoginSchema } from '../model/login-request';
 import { form, FormField } from '@angular/forms/signals';
 import { ButtonComponent } from '@app/shared/button/button.component';
-import { AuthService } from '@app/pages/login/service/auth.service';
+import { AuthService } from '@app/core/services/auth.service';
 import { Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize, firstValueFrom } from 'rxjs';
 import { ToastsService } from '@app/core/services/toasts.service';
+import { ProblemDetails } from '@app/core/models/problem.details';
 
 @Component({
   imports: [InputComponent, FormField, ButtonComponent],
@@ -32,11 +33,16 @@ export class LoginPage {
     }
     this.loading.set(true);
 
-    this.authService
-      .login(this.model())
-      .pipe(finalize(() => this.loading.set(false)))
-      .subscribe({
-        next: () => this.router.navigate(['/dashboard']),
-      });
+    this.authService.login(this.model()).pipe(
+      finalize(() => this.loading.set(false))
+    ).subscribe({
+      next: (data) => {
+        this.authService.saveToken(data)
+      },
+      error: (response) => {
+        const problemDetails = response.error as ProblemDetails;
+        this.toatsService.error(problemDetails.detail ?? "Erro ao autenticar")
+      }
+    })
   }
 }
