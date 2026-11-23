@@ -4,8 +4,8 @@ services:
   api:
     image: ${DOCKER_REGISTRY-}api
     build:
-      context: .
-      dockerfile: backend/src/Api/Dockerfile
+      context: ./backend
+      dockerfile: src/Api/Dockerfile
     container_name: api-restaurant
     restart: always
     networks:
