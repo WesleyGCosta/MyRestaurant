@@ -38,10 +38,10 @@ export class LoginPage {
       finalize(() => this.loading.set(false))
     ).subscribe({
       next: (data) => {
-        this.authService.saveToken(data)
+        this.authService.setSession(data)
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
 
-        void this.router.navigateByUrl(returnUrl || '/dashboard');
+        void this.router.navigateByUrl(returnUrl || 'restaurant/dashboard');
       },
       error: (response) => {
         const problemDetails = response.error as ProblemDetails;

@@ -21,6 +21,8 @@ builder.Services.AddInfra();
 builder.Services.AddApi();
 builder.Services.AddValidation();
 
+builder.Services.AddProblemDetails();
+
 builder.Services.AddCors(opt =>
 {
     opt.AddPolicy("Angular", policy => policy

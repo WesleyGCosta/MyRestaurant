@@ -1,6 +1,9 @@
 import { Routes } from '@angular/router';
 import { LoginPage } from './pages/login/page/login.page';
 import { AuthLayout } from './layouts/auth/auth.layout/auth.layout';
+import { MainLayout } from './layouts/main/main.layout';
+import { Dashboard } from './pages/dashboard/dashboard';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
     {
@@ -11,6 +14,15 @@ export const routes: Routes = [
         children: [
             {
                 path: "login", component: LoginPage
+            }
+        ],
+    },
+    {
+        path: "restaurant", component: MainLayout, canActivate: [authGuard], canActivateChild: [authGuard],
+        children: [
+            {
+                path: "dashboard",
+                component: Dashboard
             }
         ]
     }
