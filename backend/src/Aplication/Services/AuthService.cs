@@ -50,7 +50,7 @@ namespace Aplication.Services
                 return Result<User>.Failure("Email já está em uso.");
 
 
-            if (_currentUser.IsInRole(ERole.Admin))
+            if (!_currentUser.IsInRole(ERole.Admin))
                 return Result<User>.Failure("Você não tem permissão para realizar essa ação.");
 
             return await _identityTransactionManager.ExecuteAsync(async () =>
@@ -75,7 +75,7 @@ namespace Aplication.Services
             if(user is null)
                 return Result<User>.Failure("Usuário não encontrado.");
 
-            if(_currentUser.IsInRole(ERole.Admin))
+            if(!_currentUser.IsInRole(ERole.Admin))
                 return Result<User>.Failure("Você não tem permissão para realizar essa ação.");
 
             if (await _userManager.IsInRoleAsync(user, nameof(ERole.Admin)))

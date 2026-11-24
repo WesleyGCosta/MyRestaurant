@@ -10,9 +10,9 @@ namespace Api.Endpoints
         {
             var cashSession = group.MapGroup("/cash-sessions").WithTags("CashSession").RequireAuthorization();
 
-            cashSession.MapPost("/open", async (ICashSessionService cashSessionService, OpenCashSessionRequest request) =>
+            cashSession.MapPost("/open", async (ICashSessionService cashSessionService, ICurrentUser currentUser, OpenCashSessionRequest request) =>
             {
-                var casshSession = new CashSession(Guid.CreateVersion7(), 100);
+                var casshSession = new CashSession(currentUser.Id, request.OpeningAmount);
                 var result = await cashSessionService.OpenCashSessionAsync(Guid.CreateVersion7(), request);
 
                 return result.IsSuccess
@@ -20,9 +20,9 @@ namespace Api.Endpoints
                      : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest);
             });
 
-            cashSession.MapPut("/close", async (ICashSessionService cashSessionService, OpenCashSessionRequest request) =>
+            cashSession.MapPut("/close", async (ICashSessionService cashSessionService, ICurrentUser currentUser, OpenCashSessionRequest request) =>
             {
-                var result = await cashSessionService.CloseCashSessionAsync(Guid.CreateVersion7(), request.OpeningAmount);
+                var result = await cashSessionService.CloseCashSessionAsync(currentUser.Id, request.OpeningAmount);
 
                 return result.IsSuccess
                      ? Results.Ok(result.Data)
