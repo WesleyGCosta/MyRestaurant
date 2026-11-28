@@ -24,38 +24,42 @@ export class AuthService {
         this.currentSession.set(loginResponse)
     }
 
-    clearSession(){
+    clearSession() {
         this.currentSession.set(null);
     }
 
     isAuthenticated(): boolean {
         const token = this.getToken();
-        if(!token) return false;
+        if (!token) return false;
 
-        const payload =  this.decodeJwtPayload(token);
+        const payload = this.decodeJwtPayload(token);
 
-        if(!payload?.exp) return false;
+        if (!payload?.exp) return false;
 
-        return Date.now() < payload?.exp  * 1000;
+        return Date.now() < payload?.exp * 1000;
     }
 
     getToken(): string | null {
         return this.currentSession()?.token ?? null;
     }
 
+    getName(): string | null {
+        return this.currentSession()?.name ?? null;
+    }
 
-    private decodeJwtPayload(token: string): JwtPayload | null{
+
+    private decodeJwtPayload(token: string): JwtPayload | null {
         const parts = token.split('.');
 
-        if(parts.length !== 3) return  null;
+        if (parts.length !== 3) return null;
 
-        try{
+        try {
             const base64Url = parts[1];
             const base64 = base64Url.replaceAll("-", '+').replace(/_/g, '/');
             const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
             return JSON.parse(atob(padded)) as JwtPayload;
         }
-        catch{
+        catch {
             return null;
         }
     }
