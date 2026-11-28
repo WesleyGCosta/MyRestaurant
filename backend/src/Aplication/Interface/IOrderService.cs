@@ -1,5 +1,5 @@
-﻿using Aplication.Models.Requests;
-using Domain.Common;
+﻿using Aplication.Common;
+using Aplication.Models.Requests;
 using Domain.Entities;
 
 namespace Aplication.Interface

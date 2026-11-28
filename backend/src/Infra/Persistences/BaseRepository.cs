@@ -1,4 +1,4 @@
-﻿using Aplication.Interface;
+﻿using Domain.Interfaces;
 using Infra.Contexts;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;

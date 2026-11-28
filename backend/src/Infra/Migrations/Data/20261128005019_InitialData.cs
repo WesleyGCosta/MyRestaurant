@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Infra.Migrations.Data
 {
     /// <inheritdoc />
-    public partial class InitialDataContext : Migration
+    public partial class InitialData : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -30,23 +30,22 @@ namespace Infra.Migrations.Data
                 });
 
             migrationBuilder.CreateTable(
-                name: "product",
+                name: "products",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
-                    name = table.Column<string>(type: "text", nullable: false),
+                    name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     category = table.Column<int>(type: "integer", nullable: false),
                     status = table.Column<int>(type: "integer", nullable: false),
                     type = table.Column<int>(type: "integer", nullable: false),
-                    price = table.Column<decimal>(type: "numeric", nullable: false),
-                    description = table.Column<string>(type: "text", nullable: true),
-                    image = table.Column<string>(type: "text", nullable: true),
+                    price = table.Column<decimal>(type: "numeric(18,2)", nullable: false),
+                    description = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false),
                     unit = table.Column<int>(type: "integer", nullable: false),
                     create_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("pk_product", x => x.id);
+                    table.PrimaryKey("pk_products", x => x.id);
                 });
 
             migrationBuilder.CreateTable(
@@ -107,7 +106,7 @@ namespace Infra.Migrations.Data
                     table.ForeignKey(
                         name: "fk_order_items_product_id_product",
                         column: x => x.id_product,
-                        principalTable: "product",
+                        principalTable: "products",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
                 });
@@ -142,7 +141,7 @@ namespace Infra.Migrations.Data
                 name: "orders");
 
             migrationBuilder.DropTable(
-                name: "product");
+                name: "products");
 
             migrationBuilder.DropTable(
                 name: "tables");

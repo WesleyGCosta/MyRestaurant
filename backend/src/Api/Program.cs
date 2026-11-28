@@ -58,6 +58,7 @@ var api = app.MapGroup("/api");
 api.MapAuthEndpoints();
 api.MapCashSessionEndpoints();
 api.MapTableEndpoints();
+api.MapProductEndpoints();
 
 
 await app.RunAsync();

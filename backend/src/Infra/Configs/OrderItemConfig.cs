@@ -17,7 +17,7 @@ namespace Infra.Configs
                 .HasForeignKey(e => e.IdOrder)
                 .OnDelete(DeleteBehavior.Cascade);
             builder.HasOne(e => e.Product)
-                .WithMany(p => p.OrderItems)
+                .WithMany()
                 .HasForeignKey(e => e.IdProduct)
                 .OnDelete(DeleteBehavior.Restrict);
         }

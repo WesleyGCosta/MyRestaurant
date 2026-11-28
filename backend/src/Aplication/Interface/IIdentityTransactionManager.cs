@@ -1,4 +1,4 @@
-﻿using Domain.Common;
+﻿using Aplication.Common;
 
 namespace Aplication.Interface
 {

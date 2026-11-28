@@ -1,8 +1,8 @@
-﻿using Aplication.Interface;
+﻿using Aplication.Common;
+using Aplication.Interface;
 using Aplication.Mappings;
 using Aplication.Models.Requests;
 using Aplication.Models.Responses;
-using Domain.Common;
 using Domain.Entities;
 using Domain.Interfaces;
 

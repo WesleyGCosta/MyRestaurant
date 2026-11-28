@@ -1,8 +1,8 @@
-﻿using Aplication.Interface;
+﻿using Aplication.Common;
+using Aplication.Interface;
 using Aplication.Models.Requests.Auth;
 using Aplication.Models.Responses;
 using Aplication.Settings;
-using Domain.Common;
 using Domain.Entities;
 using Domain.Enums;
 using Microsoft.AspNetCore.Identity;

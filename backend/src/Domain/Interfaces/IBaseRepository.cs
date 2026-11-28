@@ -1,6 +1,6 @@
 ﻿using System.Linq.Expressions;
 
-namespace Aplication.Interface
+namespace Domain.Interfaces
 {
     public interface IBaseRepository<TEntity> where TEntity : class
     {

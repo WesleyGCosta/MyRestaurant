@@ -1,6 +1,6 @@
-﻿using Aplication.Models.Requests.Auth;
+﻿using Aplication.Common;
+using Aplication.Models.Requests.Auth;
 using Aplication.Models.Responses;
-using Domain.Common;
 using Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 

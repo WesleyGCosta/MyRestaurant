@@ -16,6 +16,7 @@ namespace Infra
         {
             services.AddScoped<ICashSessionRepository, CashSessionRepository>();
             services.AddScoped<ITableRepository, TableRepository>();
+            services.AddScoped<IProductRepository, ProductRepository>();
 
             services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
             services.AddScoped<IIdentityTransactionManager, IdentityTransactionManager>();

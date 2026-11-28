@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Infra.Migrations.Data
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20261014125150_InitialDataContext")]
-    partial class InitialDataContext
+    [Migration("20261128005019_InitialData")]
+    partial class InitialData
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -145,20 +145,19 @@ namespace Infra.Migrations.Data
                         .HasColumnName("create_at");
 
                     b.Property<string>("Description")
-                        .HasColumnType("text")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
                         .HasColumnName("description");
-
-                    b.Property<string>("Image")
-                        .HasColumnType("text")
-                        .HasColumnName("image");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("name");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("numeric")
+                        .HasColumnType("decimal(18,2)")
                         .HasColumnName("price");
 
                     b.Property<int>("Status")
@@ -174,9 +173,9 @@ namespace Infra.Migrations.Data
                         .HasColumnName("unit");
 
                     b.HasKey("Id")
-                        .HasName("pk_product");
+                        .HasName("pk_products");
 
-                    b.ToTable("product", (string)null);
+                    b.ToTable("products", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Table", b =>
@@ -233,7 +232,7 @@ namespace Infra.Migrations.Data
                         .HasConstraintName("fk_order_items_orders_id_order");
 
                     b.HasOne("Domain.Entities.Product", "Product")
-                        .WithMany("OrderItems")
+                        .WithMany()
                         .HasForeignKey("IdProduct")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
@@ -245,11 +244,6 @@ namespace Infra.Migrations.Data
                 });
 
             modelBuilder.Entity("Domain.Entities.Order", b =>
-                {
-                    b.Navigation("OrderItems");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Product", b =>
                 {
                     b.Navigation("OrderItems");
                 });

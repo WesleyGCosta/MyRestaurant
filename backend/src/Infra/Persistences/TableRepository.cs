@@ -1,5 +1,4 @@
-﻿using Aplication.Interface;
-using Domain.Entities;
+﻿using Domain.Entities;
 using Domain.Interfaces;
 using System.Linq.Expressions;
 

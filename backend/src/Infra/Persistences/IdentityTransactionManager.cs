@@ -1,5 +1,5 @@
-﻿using Aplication.Interface;
-using Domain.Common;
+﻿using Aplication.Common;
+using Aplication.Interface;
 using Infra.Contexts;
 using Microsoft.EntityFrameworkCore;
 
