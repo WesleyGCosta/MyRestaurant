@@ -1,0 +1,39 @@
+@use 'variables' as *;
+
+:host {
+    display: block;
+    background-color: $sidebar-bg;
+    width: 8.8rem;
+    height: 100%;
+    color: $text-on-dark;
+    padding: 0.8rem;
+    font-size: $font-size-xs;
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+
+        a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+           
+            padding: 1rem;
+            font-weight: 700;
+            border-radius: $border-radius;
+
+            &:hover{
+                 color: $primary-hover;
+                 background: rgba($primary, 0.15);
+                               
+            }
+
+            &.active{
+                color: $primary-hover;
+                 background: rgba($primary, 0.15);             
+            }
+        }
+    }
+}

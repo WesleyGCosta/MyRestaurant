@@ -1,0 +1,25 @@
+:host {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'header header'
+    'sidebar main';
+  height: 100dvh;
+}
+
+app-header {
+  grid-area: header;
+}
+
+app-sidebar {
+  grid-area: sidebar;
+  overflow-y: auto;
+}
+
+main {
+  grid-area: main;
+  min-height: 0;
+  overflow: auto;
+  padding: 1.6rem;
+}

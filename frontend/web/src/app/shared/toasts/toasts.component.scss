@@ -1,62 +1,57 @@
 @use 'variables' as *;
 
 :host {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    z-index: 1000;
-    border-radius: 6px;
-    width: 36rem;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 1000;
+  width: 36rem;
+}
 
+.toast {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  background-color: $app-bg;
 
-    .toasts {
-        width: 100%;
-        padding: 12px;
-        border-radius: 6px;
-        display: flex;
-        justify-content: space-between;
-        background-color: $app-bg;
-        -webkit-animation: slide-left 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
-	        animation: slide-left 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+  button {
+    background-color: $app-bg;
+    border: none;
+    color: inherit;
+  }
+}
 
-        button{
-            background-color: $app-bg;
-            border: none;
-        }
-    }
+.success { border: 1px solid $success; color: $success; }
+.error   { border: 1px solid $danger;  color: $danger; }
+.info    { border: 1px solid $info;    color: $info; }
+.warning { border: 1px solid $warning; color: $warning; }
 
-    .success {
-        border: 1px solid $success;
-        color: $success;
-    }
+.toast-enter {
+  animation: toast-in 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
 
-    .error {
-        border: 1px solid $danger;
-        color: $danger;
-    }
+.toast-leave {
+  animation: toast-out 0.3s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+}
 
-    .info {
-        border: 1px solid $info;
-        color: $info;
-    }
+@keyframes toast-in {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
 
-    .warning {
-        border: 1px solid $warning;
-        color: $warning;
-    }
+@keyframes toast-out {
+  from { transform: translateX(0);    opacity: 1; }
+  to   { transform: translateX(110%); opacity: 0; }
+}
 
-    @keyframes slide-left {
-        0% {
-            -webkit-transform: translateX(0);
-            transform: translateX(0);
-        }
-
-        100% {
-            -webkit-transform: translateX(-25px);
-            transform: translateX(-25px);
-        }
-    }
+@media (prefers-reduced-motion: reduce) {
+  .toast-enter,
+  .toast-leave {
+    animation-duration: 1ms;
+  }
 }
