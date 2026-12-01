@@ -2,26 +2,41 @@
 
 :host {
     display: block;
-    width: 100%;
     font-size: $font-size-sm ;
 
     button {
-        width: 100%;
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 12px;
+        gap: 8px;
         padding: $button-padding-x-sm;
         border-radius: $border-radius;
-        background-color: $primary;
-        color: $text-on-dark;
         font-weight: 600;
         border: none;
         transition: background-color 0.2s ease;
 
-        &:hover {
-            background-color: $primary-hover;
+        &.primary {
+            background-color: $primary;
+            color: $text-on-dark;
 
+            &:hover {
+                background-color: $primary-hover;
+            }
+        }
+
+         &.secondary {
+            background-color: $text-on-dark;
+            color: $text-primary;
+            box-shadow: $shadow-sm;
+
+            &:hover {
+                background-color: $secondary-light;
+            }
+        }
+        
+
+        &.full-width {
+            width: 100%;
         }
 
         &:disabled {

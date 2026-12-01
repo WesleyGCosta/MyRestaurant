@@ -1,6 +1,12 @@
-<button type="button" (click)="clicked.emit($event)" [disabled]="loading()">
+<button
+  type="button"
+  [class]="variant()"
+  [class.full-width]="fullWidth()"
+  (click)="clicked.emit($event)"
+  [disabled]="loading()"
+>
   @if (!loading() && icon(); as iconName) {
-    <app-icon icon="login" alt="icon" [size]="18"></app-icon>
+    <app-icon [icon]="iconName" alt="icon" [size]="18"></app-icon>
   }
   @if (loading()) {
     {{ textLoading() }}
