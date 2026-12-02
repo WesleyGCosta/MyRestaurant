@@ -1,8 +1,37 @@
-<div class="page-header-text">
-  <h2>{{ title() }}</h2>
-  <span>{{ description() }}</span>
-</div>
+<div class="page-header-container">
+  <nav class="page-header-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      @for (item of breadcrumb(); track $index) {
+        <li>
+          @if ($index > 0) {
+            <app-icon icon="keyboard_arrow_right" />
+          }
+          @if (item.icon) {
+            <app-icon class="breadcrumb-item-icon" [icon]="item.icon" />
+          }
+          @if (item.route) {
+            <a [routerLink]="item.route">
+              @if (item.icon) {
+                <app-icon [icon]="item.icon"></app-icon>
+              }
+              {{ item.label }}
+            </a>
+          } @else {
+            <span aria-current="page">{{ item.label }}</span>
+          }
+        </li>
+      }
+    </ol>
+  </nav>
 
-<div class="page-header-actions">
-  <ng-content />
+  <div class="page-header-content">
+    <div class="page-header-text">
+      <h2>{{ title() }}</h2>
+      <span>{{ description() }}</span>
+    </div>
+
+    <div class="page-header-actions">
+      <ng-content />
+    </div>
+  </div>
 </div>

@@ -9,4 +9,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './sidebar.scss',
   templateUrl: './sidebar.html',
 })
-export class Sidebar { }
+export class Sidebar { 
+  private sizeIcon = 18;
+
+}
