@@ -1,0 +1,64 @@
+<app-page-header
+  [breadcrumb]="[{ icon: 'inventory', label: 'Produtos' }]"
+  title="Gerenciamento de Produtos"
+  description="Catálogo de itens comercializados, preços unitários e controle de disponibilidade"
+>
+  <app-button text="Exportar" variant="secondary" icon="download"></app-button>
+  <app-button text="Adicionar" icon="add"></app-button>
+</app-page-header>
+
+<div class="cards">
+  @for (card of cards; track card.label) {
+    <app-container>
+      <div class="card">
+        <div class="card-info">
+          <h6>{{ card.label }}</h6>
+          <span>{{ card.value }}</span>
+        </div>
+        <div class="card-icon" [style.--icon-color]="card.color">
+          <app-icon [icon]="card.icon"></app-icon>
+        </div>
+      </div>
+    </app-container>
+  }
+</div>
+
+
+@if (products.isLoading()) {
+  <p>Carregando...</p>
+} @else if (products.error()) {
+  <p>Erro ao carregar. <app-button text="tentar de novo" (clicked)="products.reload()" variant="primary"></app-button></p>
+} @else {
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Descrição</th>
+          <th>Categoria</th>
+          <th>Tipo</th>
+          <th>Unid.</th>
+          <th class="col-number">Preço</th>
+          <th class="col-actions">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products.value(); track product.id) {
+          <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.description }}</td>
+            <td>{{ categoryLabel[product.category] }}</td>
+            <td>{{ typeLabel[product.type] }}</td>
+            <td>{{ unitLabel[product.unit] }}</td>
+            <td class="col-number">{{ product.price | currency: 'BRL' }}</td>
+            <td class="col-actions">ações</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="empty">Nenhum produto cadastrado.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

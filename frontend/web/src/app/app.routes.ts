@@ -6,7 +6,7 @@ import { MainLayout } from './layouts/main/main.layout';
 import { authGuard } from './core/guards/auth.guard';
 import { LoginPage } from './features/login/page/login.page';
 import { Dashboard } from './features/dashboard/page/dashboard';
-import { Product } from './features/product/page/product';
+import { Product } from './features/product/pages/list/product';
 
 
 export const routes: Routes = [

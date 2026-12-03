@@ -1,0 +1,66 @@
+@use 'variables' as *;
+
+.table-wrapper {
+    background-color: $card-bg;
+    border: 1px solid $card-border;
+    border-radius: $border-radius;
+    box-shadow: $shadow-sm;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-sm;
+    text-align: left;
+
+    th,
+    td {
+        padding: $table-cell-padding;
+        border-bottom: 1px solid $card-border;
+        vertical-align: middle;
+    }
+
+    th {
+        background-color: $secondary-light;
+        color: $text-secondary;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+    }
+
+    tbody tr {
+        transition: background-color 0.15s;
+
+        &:hover {
+            background-color: $table-row-hover;
+        }
+
+        &:last-child td {
+            border-bottom: none;
+        }
+    }
+
+    .col-number {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .col-center {
+        text-align: center;
+    }
+
+    .col-actions {
+        width: 1%;
+        white-space: nowrap;
+        text-align: right;
+    }
+
+    td.empty {
+        padding: 4.8rem 1.6rem;
+        text-align: center;
+        color: $text-muted;
+    }
+}
