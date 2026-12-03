@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
 import { environment } from '../../../environments/environment.deveoplment';
-import { LoginRequest } from '../../pages/login/model/login-request';
-import { AuthSession } from '@app/pages/login/model/login-response';
+import { AuthSession } from '@app/features/login/model/login-response';
+import { LoginRequest } from '@app/features/login/model/login-request';
+
 
 interface JwtPayload {
     exp?: number;

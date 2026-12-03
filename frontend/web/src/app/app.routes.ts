@@ -1,10 +1,13 @@
 import { Routes } from '@angular/router';
-import { LoginPage } from './pages/login/page/login.page';
+
 import { AuthLayout } from './layouts/auth/auth.layout/auth.layout';
 import { MainLayout } from './layouts/main/main.layout';
-import { Dashboard } from './pages/dashboard/dashboard';
+
 import { authGuard } from './core/guards/auth.guard';
-import { Product } from './pages/product/product';
+import { LoginPage } from './features/login/page/login.page';
+import { Dashboard } from './features/dashboard/page/dashboard';
+import { Product } from './features/product/page/product';
+
 
 export const routes: Routes = [
     {
