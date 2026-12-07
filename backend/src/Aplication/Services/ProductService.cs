@@ -5,6 +5,7 @@ using Aplication.Models.Requests.Product;
 using Aplication.Models.Responses;
 using Domain.Entities;
 using Domain.Interfaces;
+using Domain.ValueObjects;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
@@ -56,12 +57,10 @@ namespace Aplication.Services
             if (product is null)
                 return Result<ProductResponse>.Failure("Produto não encontrado");
 
-            product.ChangeName(request.Name);
-            product.ChangeCategory(request.Category);
-            product.ChangeType(request.Type);
-            product.ChangePrice(request.Price);
-            product.ChangeDescription(request.Description);
-            product.ChangeUnit(request.Unit);
+            product.Rename(request.Name);
+            product.MoveToCategory(request.Category);
+            product.Reprice(new Money(request.Price));
+            product.UpdateDescription(request.Description);
 
             _productRepository.Update(product);
             await _unitOfWork.CommitAsync();

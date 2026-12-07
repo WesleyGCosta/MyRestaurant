@@ -1,6 +1,7 @@
 ﻿using Aplication.Models.Requests.Product;
 using Aplication.Models.Responses;
 using Domain.Entities;
+using Domain.ValueObjects;
 
 namespace Aplication.Mappings
 {
@@ -13,7 +14,7 @@ namespace Aplication.Mappings
                 product.Name,
                 product.Category,
                 product.Type,
-                product.Price,
+                product.Price.Amount,
                 product.Description,
                 product.Unit
             );
@@ -25,7 +26,7 @@ namespace Aplication.Mappings
                 request.Name,
                 request.Category,
                 request.Type,
-                request.Price,
+                new Money(request.Price),
                 request.Description,
                 request.Unit
             );
