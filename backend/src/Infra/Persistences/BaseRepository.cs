@@ -9,9 +9,9 @@ namespace Infra.Persistences
     {
         private readonly DbSet<TEntity> _dbSet = context.Set<TEntity>();
 
-        public async Task<TEntity> AddAsync(TEntity entity)
+        public async Task<TEntity> AddAsync(TEntity entity, CancellationToken ct = default)
         {
-            await _dbSet.AddAsync(entity);
+            await _dbSet.AddAsync(entity, ct);
             return entity;
         }
 
@@ -25,20 +25,9 @@ namespace Infra.Persistences
             _dbSet.RemoveRange(entities);
         }
 
-        public async Task<IEnumerable<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>>? filter = null)
+        public async Task<TEntity?> GetByIdAsync(Guid id, CancellationToken ct = default)
         {
-            return filter == null 
-                ? await _dbSet.ToListAsync() 
-                : await _dbSet.Where(filter).ToListAsync();
-        }
-
-        public async Task<TEntity?> GetAsync(Expression<Func<TEntity, bool>> filter, bool asNoTracking = false)
-        {
-            var query = _dbSet.AsQueryable();
-            if(asNoTracking)
-                query = query.AsNoTracking();
-
-            return await query.FirstOrDefaultAsync(filter);
+            return await _dbSet.FindAsync([id], ct);
         }
 
         public TEntity Update(TEntity entity)

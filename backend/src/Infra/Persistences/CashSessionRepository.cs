@@ -14,7 +14,7 @@ namespace Infra.Persistences
 
         public async Task<CashSession?> GetOpenSessionAsync()
         {
-            return await _baseRepository.GetAsync(x => x.ClosedAt == null);
+            return await _baseRepository.GetByIdAsync(Guid.NewGuid());
         }   
 
         public void Update(CashSession cashSession)

@@ -6,10 +6,10 @@ namespace Aplication.Interface
 {
     public interface IProductService
     {
-        Task<Result<ProductResponse>> AddAsync(ProductRequest request);
-        Task<Result<ProductResponse>> UpdateAsync(ProductUpdateRequest request);
-        Task<Result<ProductResponse>> DeleteAsync(Guid id);
-        Task<Result<ProductResponse>> GetByIdAsync(Guid id);
-        Task<Result<IEnumerable<ProductResponse>>> GetAllAsync();
+        Task<Result<ProductResponse>> AddAsync(ProductRequest request, CancellationToken ct = default);
+        Task<Result<ProductResponse>> UpdateAsync(ProductUpdateRequest request, CancellationToken ct = default);
+        Task<Result<ProductResponse>> DeleteAsync(Guid id, CancellationToken ct = default);
+        Task<Result<ProductResponse>> GetByIdAsync(Guid id, CancellationToken ct = default);
+        Task<Result<IEnumerable<ProductResponse>>> GetAllAsync(CancellationToken ct = default);
     }
 }

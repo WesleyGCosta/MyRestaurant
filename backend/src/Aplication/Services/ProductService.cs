@@ -1,59 +1,52 @@
 ﻿using Aplication.Common;
 using Aplication.Interface;
+using Aplication.Interface.Queries;
 using Aplication.Mappings;
 using Aplication.Models.Requests.Product;
 using Aplication.Models.Responses;
-using Domain.Entities;
 using Domain.Interfaces;
 using Domain.ValueObjects;
-using System;
-using System.Collections.Generic;
-using System.Linq.Expressions;
-using System.Text;
 
 namespace Aplication.Services
 {
-    internal class ProductService(IProductRepository productRepository, IUnitOfWork unitOfWork) : IProductService
+    internal class ProductService(IProductRepository productRepository, IProductQuery productQuery, IUnitOfWork unitOfWork) : IProductService
     {
-        private readonly IProductRepository _productRepository = productRepository;
-        private readonly IUnitOfWork _unitOfWork = unitOfWork;
-        public async Task<Result<ProductResponse>> AddAsync(ProductRequest request)
+        public async Task<Result<ProductResponse>> AddAsync(ProductRequest request, CancellationToken ct = default)
         {
             var product = request.ToEntity();
-            await _productRepository.AddAsync(product);
-            await _unitOfWork.CommitAsync();
+            await productRepository.AddAsync(product, ct);
+            await unitOfWork.CommitAsync(ct);
             return Result<ProductResponse>.Success(product.ToResponse());
         }
 
-        public async Task<Result<ProductResponse>> DeleteAsync(Guid id)
+        public async Task<Result<ProductResponse>> DeleteAsync(Guid id, CancellationToken ct = default)
         {
-            var product = await _productRepository.GetByIdAsync(id);
+            var product = await productRepository.GetByIdAsync(id, ct);
             if (product is null)
                 return Result<ProductResponse>.Failure("Produto não encontrado");
 
-            _productRepository.Delete(product);
-            await _unitOfWork.CommitAsync();
+            productRepository.Delete(product);
+            await unitOfWork.CommitAsync(ct);
             return Result<ProductResponse>.Success();
         }
 
-        public async Task<Result<IEnumerable<ProductResponse>>> GetAllAsync()
+        public async Task<Result<IEnumerable<ProductResponse>>> GetAllAsync(CancellationToken ct = default)
         {
-            var products =  await _productRepository.GetAllAsync();
-            return Result<IEnumerable<ProductResponse>>.Success(products.Select(p => p.ToResponse()));
+            var products =  await productQuery.GetAllAsync(ct);
+            return Result<IEnumerable<ProductResponse>>.Success(products);
         }
 
-        public async Task<Result<ProductResponse>> GetByIdAsync(Guid id)
+        public async Task<Result<ProductResponse>> GetByIdAsync(Guid id, CancellationToken ct = default)
         {
-            var product = await _productRepository.GetByIdAsync(id);
-            if (product is null)
-                return Result<ProductResponse>.Failure("Produto não encontrado");
-
-            return Result<ProductResponse>.Success(product.ToResponse());
+            var product = await productQuery.GetByIdAsync(id, ct);
+            return product is null
+                ? Result<ProductResponse>.Failure("Produto não encontrado")
+                : Result<ProductResponse>.Success(product);
         }
 
-        public async Task<Result<ProductResponse>> UpdateAsync(ProductUpdateRequest request)
+        public async Task<Result<ProductResponse>> UpdateAsync(ProductUpdateRequest request, CancellationToken ct = default)
         {
-            var product = await _productRepository.GetByIdAsync(request.Id);
+            var product = await productRepository.GetByIdAsync(request.Id, ct);
             if (product is null)
                 return Result<ProductResponse>.Failure("Produto não encontrado");
 
@@ -62,8 +55,7 @@ namespace Aplication.Services
             product.Reprice(new Money(request.Price));
             product.UpdateDescription(request.Description);
 
-            _productRepository.Update(product);
-            await _unitOfWork.CommitAsync();
+            await unitOfWork.CommitAsync(ct);
             return Result<ProductResponse>.Success(product.ToResponse());
         }
     }

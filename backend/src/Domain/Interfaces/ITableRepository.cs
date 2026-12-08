@@ -1,15 +1,12 @@
 ﻿using Domain.Entities;
-using Domain.Enums;
-using System.Linq.Expressions;
 
 namespace Domain.Interfaces
 {
     public interface ITableRepository
     {
-        Task<Table> AddAsync(Table table);
+        Task<Table> AddAsync(Table table, CancellationToken ct = default);
         Table Update(Table table);
         void Delete(Table table);
-        Task<Table?> GetAsync(Expression<Func<Table, bool>> filter, bool asNoTracking = false);
-        Task<IEnumerable<Table>> GetAllAsync(Expression<Func<Table, bool>>? filter = null);
+        Task<Table?> GetByIdAsync(Guid id, CancellationToken ct = default);
     }
 }

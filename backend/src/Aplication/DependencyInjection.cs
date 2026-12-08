@@ -1,4 +1,5 @@
 ﻿using Aplication.Interface;
+using Aplication.Interface.Queries;
 using Aplication.Services;
 using Microsoft.Extensions.DependencyInjection;
 

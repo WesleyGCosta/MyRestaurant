@@ -15,17 +15,17 @@ namespace Api.Endpoints
                 return Results.Ok(result.Data);
             });
 
-            tableGroup.MapGet("/{id:guid}", async (Guid id, ITableService service) =>
+            tableGroup.MapGet("/{id:guid}", async (Guid id, CancellationToken ct, ITableService service) =>
             {
-                var result = await service.GetAsync(t => t.Id == id);
+                var result = await service.GetByIdAsync(id, ct);
                 return result.IsSuccess 
                     ? Results.Ok(result.Data) 
                     : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status404NotFound);
             });
 
-            tableGroup.MapPost("/", async (ITableService service) =>
+            tableGroup.MapPost("/", async (ITableService service, CancellationToken ct) =>
             {
-                var result = await service.AddAsync();
+                var result = await service.AddAsync(ct);
                 if(result.IsFailure)
                     return Results.BadRequest(result.Message);
 
@@ -33,17 +33,17 @@ namespace Api.Endpoints
                 return Results.Created($"/api/tables/{result.Data!.Id}", result.Data);
             });
 
-            tableGroup.MapPut("/", async (TableUpdateRequest updatedTable, ITableService service) =>
+            tableGroup.MapPut("/", async (TableUpdateRequest updatedTable, ITableService service, CancellationToken ct) =>
             {
-                var result = await service.UpdateAsync(updatedTable);
+                var result = await service.UpdateAsync(updatedTable, ct);
                 return result.IsSuccess 
                     ? Results.Ok(result.Data) 
                     : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest);
             });
 
-            tableGroup.MapDelete("/{id:guid}", async (Guid id, ITableService service) =>
+            tableGroup.MapDelete("/{id:guid}", async (Guid id, ITableService service, CancellationToken ct) =>
             {
-                var result = await service.DeleteAsync(id);
+                var result = await service.DeleteAsync(id, ct);
                 return result.IsSuccess 
                     ? Results.NoContent() 
                     : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status404NotFound);

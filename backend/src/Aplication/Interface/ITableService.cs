@@ -9,10 +9,10 @@ namespace Aplication.Interface
 {
     public interface ITableService
     {
-        Task<Result<TableResponse>> AddAsync();
-        Task<Result<TableResponse>> UpdateAsync(TableUpdateRequest request);
-        Task<Result<TableResponse>> DeleteAsync(Guid id);
-        Task<Result<TableResponse>> GetAsync(Expression<Func<Table, bool>> filter);
-        Task<Result<IEnumerable<TableResponse>>> GetAllAsync();
+        Task<Result<TableResponse>> AddAsync(CancellationToken ct = default);
+        Task<Result<TableResponse>> UpdateAsync(TableUpdateRequest request, CancellationToken ct = default);
+        Task<Result<TableResponse>> DeleteAsync(Guid id, CancellationToken ct = default);
+        Task<Result<TableResponse>> GetByIdAsync(Guid id, CancellationToken ct = default);
+        Task<Result<IEnumerable<TableResponse>>> GetAllAsync(CancellationToken ct = default);
     }
 }

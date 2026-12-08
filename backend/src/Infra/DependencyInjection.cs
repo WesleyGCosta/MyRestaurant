@@ -1,8 +1,10 @@
 ﻿using Aplication.Interface;
+using Aplication.Interface.Queries;
 using Domain.Entities;
 using Domain.Interfaces;
 using Infra.Contexts;
 using Infra.Persistences;
+using Infra.Queries;
 using Infra.Seeds;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -17,6 +19,7 @@ namespace Infra
             services.AddScoped<ICashSessionRepository, CashSessionRepository>();
             services.AddScoped<ITableRepository, TableRepository>();
             services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<IProductQuery, ProdutoQuery>();
 
             services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
             services.AddScoped<IIdentityTransactionManager, IdentityTransactionManager>();

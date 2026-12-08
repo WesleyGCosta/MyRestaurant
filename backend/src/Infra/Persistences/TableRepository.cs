@@ -7,9 +7,9 @@ namespace Infra.Persistences
     internal class TableRepository(IBaseRepository<Table> baseRepository) : ITableRepository
     {
         private readonly IBaseRepository<Table> _baseRepository = baseRepository;
-        public async Task<Table> AddAsync(Table table)
+        public async Task<Table> AddAsync(Table table, CancellationToken ct = default)
         {
-            await _baseRepository.AddAsync(table);
+            await _baseRepository.AddAsync(table, ct);
             return table;
         }
 
@@ -18,14 +18,9 @@ namespace Infra.Persistences
             _baseRepository.Delete(table);
         }
 
-        public async Task<IEnumerable<Table>> GetAllAsync(Expression<Func<Table, bool>> filter)
+        public async Task<Table?> GetByIdAsync(Guid id, CancellationToken ct = default)
         {
-            return await _baseRepository.GetAllAsync(filter);
-        }
-
-        public async Task<Table?> GetAsync(Expression<Func<Table, bool>> filter, bool asNoTracking = false)
-        {
-            return await _baseRepository.GetAsync(filter, asNoTracking);
+            return await _baseRepository.GetByIdAsync(id, ct);
         }
 
         public Table Update(Table table)

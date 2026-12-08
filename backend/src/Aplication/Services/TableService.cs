@@ -6,57 +6,53 @@ using Aplication.Models.Responses;
 using Domain.Entities;
 using Domain.Enums;
 using Domain.Interfaces;
-using System.Linq.Expressions;
 
 namespace Aplication.Services
 {
     internal class TableService(ITableRepository tableRepository, IUnitOfWork unitOfWork) : ITableService
     {
-        private readonly ITableRepository _tableRepositoty = tableRepository;
-        private readonly IUnitOfWork _unitOfWork = unitOfWork;
-        public async Task<Result<TableResponse>> AddAsync()
+        public async Task<Result<TableResponse>> AddAsync(CancellationToken ct = default)
         {
 
-            var table = await _tableRepositoty.AddAsync(new Table(0, TableStatus.Available));
-            await _unitOfWork.CommitAsync();
+            var table = await tableRepository.AddAsync(new Table(0, TableStatus.Available), ct);
+            await unitOfWork.CommitAsync(ct);
             return Result<TableResponse>.Success(table.ToResponse());
         }
 
-        public async Task<Result<TableResponse>> DeleteAsync(Guid id)
+        public async Task<Result<TableResponse>> DeleteAsync(Guid id, CancellationToken ct = default)
         {
-            var table = await _tableRepositoty.GetAsync(t => t.Id == id);
+            var table = await tableRepository.GetByIdAsync(id, ct);
             if(table is null)
                 return Result<TableResponse>.Failure("Mesa não encontrada");
 
-            _tableRepositoty.Delete(table);
-            await _unitOfWork.CommitAsync();
+            tableRepository.Delete(table);
+            await unitOfWork.CommitAsync(ct);
 
             return Result<TableResponse>.Success(table.ToResponse());
         }
 
-        public async Task<Result<IEnumerable<TableResponse>>> GetAllAsync()
+        public async Task<Result<IEnumerable<TableResponse>>> GetAllAsync(CancellationToken ct = default)
         {
-            var tables = await _tableRepositoty.GetAllAsync();
-            return Result<IEnumerable<TableResponse>>.Success(tables.Select(t => t.ToResponse()));
+            IEnumerable<TableResponse> tables = [];
+            return Result<IEnumerable<TableResponse>>.Success(tables);
         }
 
-        async Task<Result<TableResponse>> ITableService.GetAsync(Expression<Func<Table, bool>> filter)
+        public async Task<Result<TableResponse>> GetByIdAsync(Guid id, CancellationToken ct = default)
         {
-            var table = await _tableRepositoty.GetAsync(filter);
+            var table = await tableRepository.GetByIdAsync(id, ct);
             if(table is null)
                 return Result<TableResponse>.Failure("Mesa não encontrada");
             return Result<TableResponse>.Success(table.ToResponse());
         }
 
-        public async Task<Result<TableResponse>> UpdateAsync(TableUpdateRequest request)
+        public async Task<Result<TableResponse>> UpdateAsync(TableUpdateRequest request, CancellationToken ct = default)
         {
-            var table = await _tableRepositoty.GetAsync(t => t.Id == request.Id);
+            var table = await tableRepository.GetByIdAsync(request.Id, ct);
             if(table is null)
                 return Result<TableResponse>.Failure("Mesa não encontrada");
 
             table.Update(request.Status);
-            _tableRepositoty.Update(table);
-            await _unitOfWork.CommitAsync();
+            await unitOfWork.CommitAsync(ct);
 
             return Result<TableResponse>.Success(table.ToResponse());
         }
