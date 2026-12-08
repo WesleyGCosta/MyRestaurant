@@ -3,18 +3,29 @@
 @if (isCheckbox()) {
   <input
     [id]="id()"
-    [type]="type()"
+    type="checkbox"
+    class="input-checkbox"
+    [checked]="value()"
+    [disabled]="disabled()"
+    (change)="value.set($any($event.target).checked)"
+    (blur)="touched.set(true)"
+  />
+} @else if (isTextarea()) {
+  <textarea
+    [id]="id()"
+    class="input-field"
+    [rows]="rows()"
     [value]="value()"
     [placeholder]="placeholder()"
     [disabled]="disabled()"
-    (input)="value.set($any($event.target).value)"
+    [class.invalid]="showErrors()"
+    (input)="onInput($event)"
     (blur)="touched.set(true)"
-    class="input-checkbox"
-  />
+  ></textarea>
 } @else {
   <div class="input-group" [class.has-icon]="icon()">
     @if (icon(); as iconName) {
-      <app-icon [icon]="iconName" alt="icone de senha"></app-icon>
+      <app-icon [icon]="iconName" alt=""></app-icon>
     }
     <input
       [id]="id()"
@@ -23,14 +34,15 @@
       [value]="value()"
       [placeholder]="placeholder()"
       [disabled]="disabled()"
-      (input)="value.set($any($event.target).value)"
-      (blur)="touched.set(true)"
       [class.invalid]="showErrors()"
+      (input)="onInput($event)"
+      (blur)="touched.set(true)"
     />
   </div>
-  @if (showErrors()) {
-    @for (error of errors(); track error.kind) {
-      <span class="text-danger">{{ error.message ?? error.kind }}</span>
-    }
+}
+
+@if (showErrors()) {
+  @for (error of errors(); track error.kind) {
+    <span class="error">{{ error.message ?? error.kind }}</span>
   }
 }

@@ -1,0 +1,24 @@
+<label [for]="id()">{{ label() }}</label>
+
+<select
+  [id]="id()"
+  class="select-field"
+  [disabled]="disabled()"
+  [class.invalid]="showErrors()"
+  (change)="onChange($event)"
+  (blur)="touched.set(true)"
+>
+  <option value="" disabled [selected]="!value()">{{ placeholder() }}</option>
+
+  @for (option of options(); track option.value) {
+    <option [value]="option.value" [selected]="option.value === value()">
+      {{ option.label }}
+    </option>
+  }
+</select>
+
+@if (showErrors()) {
+  @for (error of errors(); track error.kind) {
+    <span class="error">{{ error.message ?? error.kind }}</span>
+  }
+}

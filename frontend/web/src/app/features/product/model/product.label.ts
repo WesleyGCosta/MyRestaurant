@@ -24,3 +24,17 @@ export const PRODUCT_UNIT_LABEL: Record<ProductUnit, string> = {
   Kilogram: 'Quilograma',
   Liter: 'Litro',
 };
+
+
+export interface Option<T extends string> {
+  value: T;
+  label: string;
+}
+
+export function toOptions<T extends string>(labels: Record<T, string>): Option<T>[] {
+  return (Object.entries(labels) as [T, string][]).map(([value, label]) => ({ value, label }));
+}
+
+export const PRODUCT_CATEGORY_OPTIONS = toOptions(PRODUCT_CATEGORY_LABEL);
+export const PRODUCT_TYPE_OPTIONS = toOptions(PRODUCT_TYPE_LABEL);
+export const PRODUCT_UNIT_OPTIONS = toOptions(PRODUCT_UNIT_LABEL);

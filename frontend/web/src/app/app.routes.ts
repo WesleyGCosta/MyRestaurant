@@ -7,6 +7,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { LoginPage } from './features/login/page/login.page';
 import { Dashboard } from './features/dashboard/page/dashboard';
 import { Product } from './features/product/pages/list/product';
+import { ProductCreate } from './features/product/pages/create/product.create';
 
 
 export const routes: Routes = [
@@ -30,7 +31,10 @@ export const routes: Routes = [
             },
             {
                 path: "product",
-                component: Product
+                children: [
+                    { path: "", component: Product },
+                    { path: "create", component: ProductCreate },
+                ]
             }
         ]
     }

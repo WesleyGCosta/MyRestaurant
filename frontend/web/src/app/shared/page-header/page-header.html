@@ -6,18 +6,21 @@
           @if ($index > 0) {
             <app-icon icon="keyboard_arrow_right" />
           }
-          @if (item.icon) {
-            <app-icon class="breadcrumb-item-icon" [icon]="item.icon" />
-          }
+
           @if (item.route) {
             <a [routerLink]="item.route">
               @if (item.icon) {
-                <app-icon [icon]="item.icon"></app-icon>
+                <app-icon class="breadcrumb-item-icon" [icon]="item.icon" />
               }
               {{ item.label }}
             </a>
           } @else {
-            <span aria-current="page">{{ item.label }}</span>
+            <span aria-current="page">
+              @if (item.icon) {
+                <app-icon class="breadcrumb-item-icon" [icon]="item.icon" />
+              }
+              {{ item.label }}
+            </span>
           }
         </li>
       }

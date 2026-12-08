@@ -1,0 +1,56 @@
+<app-container>
+  <form class="product-form" (submit)="onSubmit($event)" novalidate>
+    <div class="product-form__full">
+      <app-input
+        id="name"
+        label="Nome"
+        type="text"
+        placeholder="Ex.: Marmita de frango"
+        [formField]="productForm.name"
+      />
+    </div>
+
+    <app-select
+      id="category"
+      label="Categoria"
+      [options]="categories"
+      [formField]="productForm.category"
+    />
+
+    <app-select id="type" label="Tipo" [options]="types" [formField]="productForm.type" />
+
+    <app-select id="unit" label="Unidade" [options]="units" [formField]="productForm.unit" />
+
+    <app-input
+      id="price"
+      label="Preço (R$)"
+      type="number"
+      placeholder="Preço"
+      [formField]="productForm.price"
+    />
+
+    <div class="product-form__full product-form__textarea">
+      <app-input
+        type="textarea"
+        id="textarea"
+        placeholder="Descrição"
+        label="Descrição"
+        [formField]="productForm.description"
+      ></app-input>
+    </div>
+
+    <div class="product-form__actions">
+      <button
+        type="button"
+        class="btn btn--secondary"
+        [disabled]="loading()"
+        (click)="cancelled.emit()"
+      >
+        Cancelar
+      </button>
+      <button type="submit" class="btn btn--primary" [disabled]="loading()">
+        {{ loading() ? 'Salvando...' : submitLabel() }}
+      </button>
+    </div>
+  </form>
+</app-container>

@@ -1,0 +1,95 @@
+@use 'variables' as *;
+
+.product-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  background: $card-bg;
+  border: 1px solid $card-border;
+  border-radius: $border-radius;
+  box-shadow: $shadow-sm;
+  padding: 2.4rem;
+
+  &__full {
+    grid-column: 1 / -1;
+  }
+
+  &__textarea {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $text-primary;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1px solid $input-border;
+      border-radius: $border-radius;
+      background: $input-bg;
+      color: $text-primary;
+      font-family: inherit;
+      font-size: $font-size-sm;
+      line-height: $line-height-normal;
+      resize: vertical;
+      outline: none;
+
+      &:focus {
+        border-color: $input-focus-border;
+      }
+    }
+  }
+
+  &__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid $card-border;
+  }
+}
+
+.btn {
+  height: $button-height-md;
+  padding: 0 $button-padding-x-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  border-radius: $border-radius;
+  border: 1px solid transparent;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: $primary;
+    color: $text-on-dark;
+
+    &:hover:not(:disabled) {
+      background: $primary-hover;
+    }
+  }
+
+  &--secondary {
+    background: $secondary-light;
+    color: $text-primary;
+    border-color: $card-border;
+
+    &:hover:not(:disabled) {
+      background: $card-border;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .product-form {
+    grid-template-columns: 1fr;
+  }
+}

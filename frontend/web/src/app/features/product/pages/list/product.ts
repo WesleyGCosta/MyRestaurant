@@ -8,6 +8,7 @@ import { ProductResponse } from '../../model/product.model';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { PRODUCT_CATEGORY_LABEL, PRODUCT_TYPE_LABEL, PRODUCT_UNIT_LABEL } from '../../model/product.label';
 import { CurrencyPipe } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 
 
 @Component({
@@ -24,15 +25,24 @@ export class Product {
     { label: 'REVENDA DIRETA', value: 9, icon: 'restaurant', color: '#4b5563' },
   ];
 
-   protected readonly categoryLabel = PRODUCT_CATEGORY_LABEL;
+  protected readonly categoryLabel = PRODUCT_CATEGORY_LABEL;
   protected readonly typeLabel = PRODUCT_TYPE_LABEL;
   protected readonly unitLabel = PRODUCT_UNIT_LABEL;
 
   private readonly productService = inject(ProductService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
   protected readonly products = rxResource({
     stream: () => this.productService.getAll(),
     defaultValue: [],
   });
+
+  create(){
+    return this.router.navigate(['create'], {
+        relativeTo: this.route
+    });
+  }
 
 
 

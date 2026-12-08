@@ -4,7 +4,7 @@
   description="Catálogo de itens comercializados, preços unitários e controle de disponibilidade"
 >
   <app-button text="Exportar" variant="secondary" icon="download"></app-button>
-  <app-button text="Adicionar" icon="add"></app-button>
+  <app-button text="Adicionar" (clicked)="create()" icon="add"></app-button>
 </app-page-header>
 
 <div class="cards">
