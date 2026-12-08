@@ -3,7 +3,6 @@
   title="Gerenciamento de Produtos"
   description="Catálogo de itens comercializados, preços unitários e controle de disponibilidade"
 >
-  <app-button text="Exportar" variant="secondary" icon="download"></app-button>
   <app-button text="Adicionar" (clicked)="create()" icon="add"></app-button>
 </app-page-header>
 
@@ -23,11 +22,13 @@
   }
 </div>
 
-
 @if (products.isLoading()) {
   <p>Carregando...</p>
 } @else if (products.error()) {
-  <p>Erro ao carregar. <app-button text="tentar de novo" (clicked)="products.reload()" variant="primary"></app-button></p>
+  <p>
+    Erro ao carregar.
+    <app-button text="tentar de novo" (clicked)="products.reload()" variant="primary"></app-button>
+  </p>
 } @else {
   <div class="table-wrapper">
     <table class="table">
@@ -51,7 +52,12 @@
             <td>{{ typeLabel[product.type] }}</td>
             <td>{{ unitLabel[product.unit] }}</td>
             <td class="col-number">{{ product.price | currency: 'BRL' }}</td>
-            <td class="col-actions">ações</td>
+            <td class="col-actions">
+              <a [routerLink]="['/restaurant/product/edit', product.id]"
+                >asd
+                <app-icon icon="edit"></app-icon>
+              </a>
+            </td>
           </tr>
         } @empty {
           <tr>

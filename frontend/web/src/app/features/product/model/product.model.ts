@@ -1,7 +1,7 @@
 import { ProductCategory, ProductType, ProductUnit } from "./product.label";
 
 
-export interface ProductResponse {
+export interface ProductModel {
     id: string;
     name: string;
     category: ProductCategory;
@@ -11,6 +11,5 @@ export interface ProductResponse {
     unit: ProductUnit;
 }
 
-export type CreateProductRequest = Omit<ProductResponse, 'id'>;
-export type UpdateProductRequest = Partial<CreateProductRequest>;
+export type ProductRequest = Omit<ProductModel, 'id'>;
 

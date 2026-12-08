@@ -3,7 +3,7 @@ import { PageHeader } from '@app/shared/page-header/page-header';
 import { ButtonComponent } from '@app/shared/button/button.component';
 import { ProductFormComponent } from '../../components/product-form..component';
 import { finalize } from 'rxjs';
-import { CreateProductRequest } from '../../model/product.model';
+import { ProductRequest } from '../../model/product.model';
 import { ProductService } from '../../service/product.service';
 import { Router } from '@angular/router';
 
@@ -19,7 +19,7 @@ export class ProductCreate {
 
   protected readonly saving = signal(false);
 
-  protected create(request: CreateProductRequest): void {
+  protected create(request: ProductRequest): void {
     this.saving.set(true);
 
     this.service

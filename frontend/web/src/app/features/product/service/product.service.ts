@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
 import { environment } from "../../../../environments/environment";
-import { CreateProductRequest, ProductResponse, UpdateProductRequest } from "../model/product.model";
+import { ProductModel, ProductRequest } from "../model/product.model";
 
 
 
@@ -11,19 +11,19 @@ export class ProductService {
     productUrl = `${environment.apiUrl}/products`;
 
     getAll() {
-        return this.http.get<ProductResponse[]>(this.productUrl);
+        return this.http.get<ProductModel[]>(this.productUrl);
     }
 
     getById(id: string) {
-        return this.http.get<ProductResponse>(`${this.productUrl}/${id}`);
+        return this.http.get<ProductModel>(`${this.productUrl}/${id}`);
     }
 
-    create(request: CreateProductRequest) {
-        return this.http.post<ProductResponse>(this.productUrl, request);
+    create(request: ProductRequest) {
+        return this.http.post<ProductModel>(this.productUrl, request);
     }
 
-    update(id: string, request: UpdateProductRequest) {
-        return this.http.patch<ProductResponse>(`${this.productUrl}/${id}`, request);
+    update(id: string, request: ProductRequest) {
+        return this.http.put<ProductModel>(`${this.productUrl}/${id}`, request);
     }
 
     delete(id: string) {

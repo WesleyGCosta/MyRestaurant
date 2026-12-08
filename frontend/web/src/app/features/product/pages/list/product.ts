@@ -4,15 +4,14 @@ import { PageHeader } from '@app/shared/page-header/page-header';
 import { IconComponent } from '@app/shared/icons/icon.component';
 import { Container } from '@app/shared/container/container';
 import { ProductService } from '../../service/product.service';
-import { ProductResponse } from '../../model/product.model';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { PRODUCT_CATEGORY_LABEL, PRODUCT_TYPE_LABEL, PRODUCT_UNIT_LABEL } from '../../model/product.label';
 import { CurrencyPipe } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 
 @Component({
-  imports: [ButtonComponent, PageHeader, IconComponent, Container, CurrencyPipe],
+  imports: [ButtonComponent, PageHeader, IconComponent, Container, CurrencyPipe, RouterLink],
   selector: 'app-product',
   styleUrl: './product.scss',
   templateUrl: './product.html',
@@ -38,9 +37,9 @@ export class Product {
     defaultValue: [],
   });
 
-  create(){
+  create() {
     return this.router.navigate(['create'], {
-        relativeTo: this.route
+      relativeTo: this.route
     });
   }
 

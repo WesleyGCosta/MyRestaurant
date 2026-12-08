@@ -1,5 +1,5 @@
 import { Component, effect, input, output, signal } from '@angular/core';
-import { CreateProductRequest } from '../model/product.model';
+import { ProductModel, ProductRequest } from '../model/product.model';
 
 import { ProductSchema } from '../model/product.schema';
 import { form, FormField } from '@angular/forms/signals';
@@ -8,7 +8,7 @@ import { InputComponent } from '@app/shared/forms/input/input.component';
 import { Select } from '@app/shared/forms/select/select';
 import { Container } from '@app/shared/container/container';
 
-const EMPTY_PRODUCT: CreateProductRequest = {
+const EMPTY_PRODUCT: ProductRequest = {
   name: '',
   category: null as unknown as ProductCategory,
   type: null as unknown as ProductType,
@@ -26,14 +26,14 @@ const EMPTY_PRODUCT: CreateProductRequest = {
 })
 export class ProductFormComponent {
 
-  readonly initialValue = input<CreateProductRequest | null>(null);
+  readonly initialValue = input<ProductModel | null>(null);
   readonly submitLabel = input('Salvar');
   readonly loading = input(false);
 
-  readonly submitted = output<CreateProductRequest>();
+  readonly submitted = output<ProductRequest>();
   readonly cancelled = output<void>();
 
-  protected readonly model = signal<CreateProductRequest>({ ...EMPTY_PRODUCT });
+  protected readonly model = signal<ProductRequest>({ ...EMPTY_PRODUCT });
   protected readonly productForm = form(this.model, ProductSchema);
 
   protected readonly categories = PRODUCT_CATEGORY_OPTIONS;
@@ -44,7 +44,12 @@ export class ProductFormComponent {
 
     effect(() => {
       const value = this.initialValue();
-      this.model.set(value ? { ...value } : { ...EMPTY_PRODUCT });
+      if (value) {
+        const { id, ...request } = value;
+        this.model.set(request);
+      } else {
+        this.model.set({ ...EMPTY_PRODUCT });
+      }
     });
   }
 

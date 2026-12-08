@@ -1,7 +1,7 @@
 import { maxLength, min, minLength, required, schema } from '@angular/forms/signals';
-import { CreateProductRequest } from './product.model';
+import { ProductRequest } from './product.model';
 
-export const ProductSchema = schema<CreateProductRequest>((p) => {
+export const ProductSchema = schema<ProductRequest>((p) => {
   required(p.name, { message: 'Nome é obrigatório' });
   minLength(p.name, 2, { message: 'Nome muito curto' });
 

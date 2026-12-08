@@ -8,6 +8,7 @@ import { LoginPage } from './features/login/page/login.page';
 import { Dashboard } from './features/dashboard/page/dashboard';
 import { Product } from './features/product/pages/list/product';
 import { ProductCreate } from './features/product/pages/create/product.create';
+import { ProductEdit } from './features/product/pages/edit/product.edit';
 
 
 export const routes: Routes = [
@@ -34,6 +35,7 @@ export const routes: Routes = [
                 children: [
                     { path: "", component: Product },
                     { path: "create", component: ProductCreate },
+                    { path: "edit/:id", component: ProductEdit }
                 ]
             }
         ]
