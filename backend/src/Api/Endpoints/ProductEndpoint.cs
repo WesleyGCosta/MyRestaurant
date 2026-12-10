@@ -25,7 +25,7 @@ public static class ProductEndpoint
             .Produces<ProductResponse>(StatusCodes.Status200OK)
             .Produces<ProblemDetails>(StatusCodes.Status400BadRequest);
 
-        products.MapPut("/", Update)
+        products.MapPut("/{id}", Update)
             .Produces<ProductResponse>(StatusCodes.Status200OK)
             .Produces<ProblemDetails>(StatusCodes.Status400BadRequest);
 
@@ -58,9 +58,9 @@ public static class ProductEndpoint
             : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest);
     }
 
-    private static async Task<IResult> Update(ProductUpdateRequest request, IProductService service)
+    private static async Task<IResult> Update(Guid id, ProductUpdateRequest request, IProductService service)
     {
-        var result = await service.UpdateAsync(request);
+        var result = await service.UpdateAsync(id, request);
         return result.IsSuccess
             ? Results.Ok(result.Data)
             : Results.Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest);

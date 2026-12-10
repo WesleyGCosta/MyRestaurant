@@ -1,5 +1,6 @@
 ﻿using Domain.Enums;
 using Domain.Exceptions;
+using Domain.Paramaters;
 using Domain.ValueObjects;
 
 namespace Domain.Entities
@@ -9,15 +10,15 @@ namespace Domain.Entities
         public const int NameMaxLength = 100;
         public const int DescriptionMaxLength = 500;
 
-        protected Product() { } // EF Core
-        public Product(string name, ProductCategory category, ProductType type, Money price, string description, ProductUnit unit)
+        protected Product() { }
+        public Product(ProductData data)
         {
-            Name = ValidateName(name);
-            Description = ValidateDescription(description);
-            Price = ValidatePrice(price);
-            Category = EnsureDefined(category, nameof(Category));
-            Type = EnsureDefined(type, nameof(Type));
-            Unit = EnsureDefined(unit, nameof(Unit));
+            Name = ValidateName(data.Name);
+            Description = ValidateDescription(data.Description);
+            Price = ValidatePrice(data.Price);
+            Category = EnsureDefined(data.Category, nameof(Category));
+            Type = EnsureDefined(data.Type, nameof(Type));
+            Unit = EnsureDefined(data.Unit, nameof(Unit));
             Status = ProductStatus.Active;
         }
         public string Name { get; private set; } = string.Empty;
@@ -30,10 +31,12 @@ namespace Domain.Entities
 
         public void Rename(string name) => Name = ValidateName(name);
 
-        public void Reprice(Money newPrice) => Price = ValidatePrice(newPrice);
+        public void Reprice(decimal newPrice) => Price = ValidatePrice(new Money(newPrice));
 
         public void MoveToCategory(ProductCategory category)
             => Category = EnsureDefined(category, nameof(Category));
+
+        public void MoveToUnit(ProductUnit unit) => Unit = EnsureDefined(unit, nameof(Unit));
 
         public void UpdateDescription(string description)
             => Description = ValidateDescription(description);

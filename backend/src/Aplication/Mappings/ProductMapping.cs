@@ -1,6 +1,7 @@
 ﻿using Aplication.Models.Requests.Product;
 using Aplication.Models.Responses;
 using Domain.Entities;
+using Domain.Paramaters;
 using Domain.ValueObjects;
 
 namespace Aplication.Mappings
@@ -22,14 +23,15 @@ namespace Aplication.Mappings
 
         public static Product ToEntity(this ProductRequest request)
         {
-            return new Product(
-                request.Name,
-                request.Category,
-                request.Type,
-                new Money(request.Price),
-                request.Description,
-                request.Unit
-            );
+            return new Product(new ProductData
+            {
+                Name = request.Name,
+                Description = request.Description,
+                Price = new Money(request.Price),
+                Category = request.Category,
+                Type = request.Type,
+                Unit = request.Unit
+            });
         }
     }
 }
