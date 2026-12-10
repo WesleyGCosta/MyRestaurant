@@ -1,10 +1,10 @@
-﻿using Aplication.Models.Responses;
+﻿using Application.Models.Responses;
 using Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Aplication.Mappings
+namespace Application.Mappings
 {
     public static class TableMapping
     {

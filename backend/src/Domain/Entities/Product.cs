@@ -1,6 +1,6 @@
 ﻿using Domain.Enums;
 using Domain.Exceptions;
-using Domain.Paramaters;
+using Domain.Parameters;
 using Domain.ValueObjects;
 
 namespace Domain.Entities

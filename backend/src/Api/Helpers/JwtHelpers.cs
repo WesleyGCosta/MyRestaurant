@@ -1,4 +1,4 @@
-﻿using Aplication.Settings;
+﻿using Application.Settings;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 

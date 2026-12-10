@@ -1,6 +1,6 @@
 ﻿using Domain.Enums;
 
-namespace Aplication.Interface
+namespace Application.Interface
 {
     public interface ICurrentUser
     {

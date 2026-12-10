@@ -1,4 +1,4 @@
-﻿using Aplication.Settings;
+﻿using Application.Settings;
 using Domain.Entities;
 using Domain.Enums;
 using Microsoft.AspNetCore.Identity;

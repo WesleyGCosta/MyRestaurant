@@ -1,6 +1,6 @@
 ﻿using Domain.Enums;
 
-namespace Aplication.Models.Responses
+namespace Application.Models.Responses
 {
     public record ProductResponse(
         Guid Id,

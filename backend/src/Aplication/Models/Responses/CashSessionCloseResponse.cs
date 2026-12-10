@@ -1,4 +1,4 @@
-﻿namespace Aplication.Models.Responses
+﻿namespace Application.Models.Responses
 {
     public record CashSessionCloseResponse(
         Guid Id,

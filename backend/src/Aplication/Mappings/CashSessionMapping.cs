@@ -1,7 +1,7 @@
-﻿using Aplication.Models.Responses;
+﻿using Application.Models.Responses;
 using Domain.Entities;
 
-namespace Aplication.Mappings
+namespace Application.Mappings
 {
     internal static class CashSessionMapping
     {

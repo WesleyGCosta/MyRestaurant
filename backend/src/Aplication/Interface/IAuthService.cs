@@ -1,10 +1,10 @@
-﻿using Aplication.Common;
-using Aplication.Models.Requests.Auth;
-using Aplication.Models.Responses;
+﻿using Application.Common;
+using Application.Models.Requests.Auth;
+using Application.Models.Responses;
 using Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 
-namespace Aplication.Interface
+namespace Application.Interface
 {
     public interface IAuthService
     {

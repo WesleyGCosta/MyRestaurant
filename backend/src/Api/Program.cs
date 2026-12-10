@@ -1,6 +1,6 @@
 using Api;
-using Aplication;
-using Aplication.Settings;
+using Application;
+using Application.Settings;
 using Infra;
 using Infra.Contexts;
 using Infra.Seeds;

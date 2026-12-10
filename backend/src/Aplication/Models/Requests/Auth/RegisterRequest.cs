@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Aplication.Models.Requests.Auth
+namespace Application.Models.Requests.Auth
 {
     public record RegisterRequest(
         [Required(ErrorMessage = "O nome é obrigatório.")]

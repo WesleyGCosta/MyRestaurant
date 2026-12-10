@@ -1,10 +1,10 @@
-﻿using Aplication.Models.Requests.Product;
-using Aplication.Models.Responses;
+﻿using Application.Models.Requests.Product;
+using Application.Models.Responses;
 using Domain.Entities;
-using Domain.Paramaters;
+using Domain.Parameters;
 using Domain.ValueObjects;
 
-namespace Aplication.Mappings
+namespace Application.Mappings
 {
     internal static class ProductMapping
     {

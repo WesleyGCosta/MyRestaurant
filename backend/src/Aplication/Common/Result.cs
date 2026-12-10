@@ -1,4 +1,4 @@
-﻿namespace Aplication.Common
+﻿namespace Application.Common
 {
     public abstract class Result(bool isSuccess, string message)
     {

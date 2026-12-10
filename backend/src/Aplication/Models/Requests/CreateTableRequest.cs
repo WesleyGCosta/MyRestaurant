@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Aplication.Models.Requests
+namespace Application.Models.Requests
 {
     public record CreateTableRequest(
         int Number   

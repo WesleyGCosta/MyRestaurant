@@ -1,8 +1,8 @@
-﻿using Aplication.Common;
-using Aplication.Interface;
-using Aplication.Models.Requests.Auth;
-using Aplication.Models.Responses;
-using Aplication.Settings;
+﻿using Application.Common;
+using Application.Interface;
+using Application.Models.Requests.Auth;
+using Application.Models.Responses;
+using Application.Settings;
 using Domain.Entities;
 using Domain.Enums;
 using Microsoft.AspNetCore.Identity;
@@ -13,7 +13,7 @@ using System.Security.Claims;
 using System.Text;
 using System.Transactions;
 
-namespace Aplication.Services
+namespace Application.Services
 {
     internal class AuthService(UserManager<User> userManager, IIdentityTransactionManager identityTransactionManager, ICurrentUser currentUser, IOptions<JwtSettings> jwtSettings) 
         : IAuthService

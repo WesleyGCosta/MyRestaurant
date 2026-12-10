@@ -1,6 +1,6 @@
-﻿using Aplication.Common;
+﻿using Application.Common;
 
-namespace Aplication.Interface
+namespace Application.Interface
 {
     public interface IIdentityTransactionManager
     {

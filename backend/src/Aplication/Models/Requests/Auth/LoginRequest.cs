@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 
-namespace Aplication.Models.Requests.Auth
+namespace Application.Models.Requests.Auth
 {
     public record LoginRequest(
         [Required(ErrorMessage = "Email é obrigatório")]

@@ -1,12 +1,12 @@
-﻿using Aplication.Common;
-using Aplication.Interface;
-using Aplication.Interface.Queries;
-using Aplication.Mappings;
-using Aplication.Models.Requests.Product;
-using Aplication.Models.Responses;
+﻿using Application.Common;
+using Application.Interface;
+using Application.Interface.Queries;
+using Application.Mappings;
+using Application.Models.Requests.Product;
+using Application.Models.Responses;
 using Domain.Interfaces;
 
-namespace Aplication.Services
+namespace Application.Services
 {
     internal class ProductService(IProductRepository productRepository, IProductQuery productQuery, IUnitOfWork unitOfWork) : IProductService
     {

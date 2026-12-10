@@ -1,6 +1,6 @@
 ﻿using Domain.Enums;
 
-namespace Aplication.Models.Requests.Product
+namespace Application.Models.Requests.Product
 {
     public record ProductRequest(
         string Name,

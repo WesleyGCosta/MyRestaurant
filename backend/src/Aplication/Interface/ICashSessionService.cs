@@ -1,8 +1,8 @@
-﻿using Aplication.Common;
-using Aplication.Models.Requests;
-using Aplication.Models.Responses;
+﻿using Application.Common;
+using Application.Models.Requests;
+using Application.Models.Responses;
 
-namespace Aplication.Interface
+namespace Application.Interface
 {
     public interface ICashSessionService
     {

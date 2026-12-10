@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Aplication.Settings
+namespace Application.Settings
 {
     public class AdminSeedSettings
     {

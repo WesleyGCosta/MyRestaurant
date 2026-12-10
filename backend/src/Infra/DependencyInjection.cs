@@ -1,5 +1,5 @@
-﻿using Aplication.Interface;
-using Aplication.Interface.Queries;
+﻿using Application.Interface;
+using Application.Interface.Queries;
 using Domain.Entities;
 using Domain.Interfaces;
 using Infra.Contexts;

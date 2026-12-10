@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Aplication.Models.Requests
+namespace Application.Models.Requests
 {
     public record OpenCashSessionRequest(
         [Required(ErrorMessage = "Valor inicial é obrigatório")]

@@ -1,12 +1,12 @@
-﻿using Aplication.Common;
-using Aplication.Interface;
-using Aplication.Mappings;
-using Aplication.Models.Requests;
-using Aplication.Models.Responses;
+﻿using Application.Common;
+using Application.Interface;
+using Application.Mappings;
+using Application.Models.Requests;
+using Application.Models.Responses;
 using Domain.Entities;
 using Domain.Interfaces;
 
-namespace Aplication.Services
+namespace Application.Services
 {
     internal class CashSessionService(ICashSessionRepository cashSessionRepository, IUnitOfWork unitOfWork) : ICashSessionService
     {

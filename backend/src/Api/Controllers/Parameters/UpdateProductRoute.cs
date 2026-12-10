@@ -1,4 +1,4 @@
-﻿using Aplication.Models.Requests.Product;
+﻿using Application.Models.Requests.Product;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers.Parameters

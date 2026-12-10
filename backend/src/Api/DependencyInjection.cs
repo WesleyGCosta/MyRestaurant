@@ -1,7 +1,7 @@
 ﻿using Api.Helpers;
 using Api.Identity;
-using Aplication.Interface;
-using Aplication.Settings;
+using Application.Interface;
+using Application.Settings;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;

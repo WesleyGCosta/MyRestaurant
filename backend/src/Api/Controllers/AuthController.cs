@@ -1,5 +1,5 @@
-﻿using Aplication.Interface;
-using Aplication.Models.Requests.Auth;
+﻿using Application.Interface;
+using Application.Models.Requests.Auth;
 using Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;

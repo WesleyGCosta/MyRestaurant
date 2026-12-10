@@ -1,8 +1,8 @@
-﻿using Aplication.Common;
-using Aplication.Models.Requests;
+﻿using Application.Common;
+using Application.Models.Requests;
 using Domain.Entities;
 
-namespace Aplication.Interface
+namespace Application.Interface
 {
     public interface IOrderService
     {

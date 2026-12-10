@@ -1,6 +1,6 @@
 ﻿using Domain.Enums;
 
-namespace Aplication.Models.Requests
+namespace Application.Models.Requests
 {
     public record TableUpdateRequest(Guid Id, TableStatus Status);
 }

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Aplication.Models.Requests
+namespace Application.Models.Requests
 {
     internal class CreateProductRequest
     {

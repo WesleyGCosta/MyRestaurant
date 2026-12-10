@@ -1,8 +1,7 @@
 ﻿using Api.Controllers.Parameters;
-using Aplication.Interface;
-using Aplication.Interface.Queries;
-using Aplication.Models.Requests.Product;
-using Aplication.Models.Responses;
+using Application.Interface;
+using Application.Models.Requests.Product;
+using Application.Models.Responses;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

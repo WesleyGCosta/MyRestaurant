@@ -1,7 +1,6 @@
-﻿using Aplication.Common;
-using Aplication.Models.Responses;
+﻿using Application.Models.Responses;
 
-namespace Aplication.Interface.Queries
+namespace Application.Interface.Queries
 {
     public interface IProductQuery
     {

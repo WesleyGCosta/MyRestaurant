@@ -1,5 +1,5 @@
-﻿using Aplication.Interface.Queries;
-using Aplication.Models.Responses;
+﻿using Application.Interface.Queries;
+using Application.Models.Responses;
 using Infra.Contexts;
 using Microsoft.EntityFrameworkCore;
 

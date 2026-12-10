@@ -1,4 +1,4 @@
-﻿using Aplication.Interface;
+﻿using Application.Interface;
 using Domain.Enums;
 using System.Security.Claims;
 

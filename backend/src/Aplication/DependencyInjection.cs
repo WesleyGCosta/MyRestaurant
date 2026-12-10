@@ -1,9 +1,8 @@
-﻿using Aplication.Interface;
-using Aplication.Interface.Queries;
-using Aplication.Services;
+﻿using Application.Interface;
+using Application.Services;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Aplication
+namespace Application
 {
     public static class DependencyInjection
     {

@@ -1,7 +1,7 @@
 ﻿using Domain.Enums;
 using Domain.ValueObjects;
 
-namespace Domain.Paramaters
+namespace Domain.Parameters
 {
     public sealed record ProductData
     {
