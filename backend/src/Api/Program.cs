@@ -1,5 +1,4 @@
 using Api;
-using Api.Endpoints;
 using Aplication;
 using Aplication.Settings;
 using Infra;
@@ -20,12 +19,15 @@ builder.Services.AddDbContexts(builder.Configuration.GetConnectionString("Defaul
 builder.Services.AddAplication();
 builder.Services.AddInfra();
 builder.Services.AddApi();
-builder.Services.AddValidation();
 
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
+
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddProblemDetails();
 
@@ -53,6 +55,7 @@ if (app.Environment.IsDevelopment())
 
 
 }
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 app.UseCors("Angular");
@@ -60,11 +63,6 @@ app.UseCors("Angular");
 app.UseAuthentication();
 app.UseAuthorization();
 
-var api = app.MapGroup("/api");
-api.MapAuthEndpoints();
-api.MapCashSessionEndpoints();
-api.MapTableEndpoints();
-api.MapProductEndpoints();
-
+app.MapControllers();
 
 await app.RunAsync();

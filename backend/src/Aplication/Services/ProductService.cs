@@ -5,12 +5,21 @@ using Aplication.Mappings;
 using Aplication.Models.Requests.Product;
 using Aplication.Models.Responses;
 using Domain.Interfaces;
-using Domain.ValueObjects;
 
 namespace Aplication.Services
 {
     internal class ProductService(IProductRepository productRepository, IProductQuery productQuery, IUnitOfWork unitOfWork) : IProductService
     {
+        public async Task<Result<ProductResponse>> ActivateAsync(Guid id, CancellationToken ct = default)
+        {
+            var product = await productRepository.GetByIdAsync(id, ct);
+            if (product is null)
+                return Result<ProductResponse>.Failure("Produto não encontrado");
+            product.Activate();
+            await unitOfWork.CommitAsync(ct);
+            return Result<ProductResponse>.Success(product.ToResponse());
+        }
+
         public async Task<Result<ProductResponse>> AddAsync(ProductRequest request, CancellationToken ct = default)
         {
             var product = request.ToEntity();
@@ -19,13 +28,13 @@ namespace Aplication.Services
             return Result<ProductResponse>.Success(product.ToResponse());
         }
 
-        public async Task<Result<ProductResponse>> DeleteAsync(Guid id, CancellationToken ct = default)
+        public async Task<Result<ProductResponse>> DeactivateAsync(Guid id, CancellationToken ct = default)
         {
             var product = await productRepository.GetByIdAsync(id, ct);
             if (product is null)
                 return Result<ProductResponse>.Failure("Produto não encontrado");
 
-            productRepository.Delete(product);
+            product.Deactivate();
             await unitOfWork.CommitAsync(ct);
             return Result<ProductResponse>.Success();
         }

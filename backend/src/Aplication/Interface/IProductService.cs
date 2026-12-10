@@ -8,7 +8,8 @@ namespace Aplication.Interface
     {
         Task<Result<ProductResponse>> AddAsync(ProductRequest request, CancellationToken ct = default);
         Task<Result<ProductResponse>> UpdateAsync(Guid id, ProductUpdateRequest request, CancellationToken ct = default);
-        Task<Result<ProductResponse>> DeleteAsync(Guid id, CancellationToken ct = default);
+        Task<Result<ProductResponse>> DeactivateAsync(Guid id, CancellationToken ct = default);
+        Task<Result<ProductResponse>> ActivateAsync(Guid id, CancellationToken ct = default);
         Task<Result<ProductResponse>> GetByIdAsync(Guid id, CancellationToken ct = default);
         Task<Result<IEnumerable<ProductResponse>>> GetAllAsync(CancellationToken ct = default);
     }
