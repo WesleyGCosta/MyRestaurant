@@ -31,14 +31,14 @@ export class ProductEdit {
     return err instanceof HttpErrorResponse && err.status === 404;
   });
 
-  protected cancel() {
+  protected back() {
     void this.router.navigate(['restaurant/product']);
   }
 
   protected save(request: ProductRequest) {
     this.saving.set(true);
     this.productService.update(this.id(), request).subscribe({
-      next: () => this.router.navigate(['restaurant/product']),
+      next: () => this.back(),
       error: () => this.saving.set(false),
     });
   }

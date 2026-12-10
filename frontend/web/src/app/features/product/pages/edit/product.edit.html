@@ -6,14 +6,14 @@
   title="Alterar Produto"
   description="Catálogo de itens comercializados, preços unitários e controle de disponibilidade"
 >
-  <app-button text="Voltar" variant="secondary" icon="download"></app-button>
+  <app-button text="Voltar" variant="secondary" (clicked)="back()"></app-button>
 </app-page-header>
 
 @if (product.isLoading()) {
   <p>Carregando...</p>
 } @else if (notFound()) {
   <p>Produto não encontrado.</p>
-  <button type="button" (click)="cancel()">Voltar</button>
+  <button type="button" (click)="back()">Voltar</button>
 } @else if (product.error()) {
   <p>Erro ao carregar o produto.</p>
   <button type="button" (click)="product.reload()">Tentar de novo</button>
@@ -22,6 +22,6 @@
     [initialValue]="product.value()"
     [loading]="saving()"
     (submitted)="save($event)"
-    (cancelled)="cancel()"
+    (cancelled)="back()"
   />
 }
