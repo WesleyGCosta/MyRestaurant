@@ -44,16 +44,17 @@ namespace Aplication.Services
                 : Result<ProductResponse>.Success(product);
         }
 
-        public async Task<Result<ProductResponse>> UpdateAsync(ProductUpdateRequest request, CancellationToken ct = default)
+        public async Task<Result<ProductResponse>> UpdateAsync(Guid id,ProductUpdateRequest request, CancellationToken ct = default)
         {
-            var product = await productRepository.GetByIdAsync(request.Id, ct);
+            var product = await productRepository.GetByIdAsync(id, ct);
             if (product is null)
                 return Result<ProductResponse>.Failure("Produto não encontrado");
 
             product.Rename(request.Name);
             product.MoveToCategory(request.Category);
-            product.Reprice(new Money(request.Price));
+            product.Reprice(request.Price);
             product.UpdateDescription(request.Description);
+            product.MoveToUnit(request.Unit);
 
             await unitOfWork.CommitAsync(ct);
             return Result<ProductResponse>.Success(product.ToResponse());
