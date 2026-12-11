@@ -1,5 +1,6 @@
 ﻿using Application.Interface;
 using Application.Services;
+using Domain.Strategies;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Application
@@ -15,6 +16,11 @@ namespace Application
             services.AddScoped<IOrderService, OrderService>();
             services.AddScoped<IProductService, ProductService>();
 
+
+            services.AddScoped<IPaymentStrategy, CashPaymentStrategy>();
+            services.AddScoped<IPaymentStrategy, PixPaymentStrategy>();
+            services.AddScoped<IPaymentStrategy, CreditCardPaymentStrategy>();
+            services.AddScoped<IPaymentStrategy, DebitCardPaymentStrategy>();
             return services;
         }
     }

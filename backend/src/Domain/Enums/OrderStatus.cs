@@ -8,6 +8,7 @@
         Preparing,
         Ready,
         Delivered,
-        Cancelled
+        Cancelled,
+        Paid
     }
 }

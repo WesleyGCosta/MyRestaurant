@@ -4,8 +4,6 @@ using Application.Interface;
 using Application.Settings;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
 
 namespace Api
 {
@@ -44,6 +42,7 @@ namespace Api
         {
             services.AddHttpContextAccessor();
             services.AddScoped<ICurrentUser, CurrentUser>();
+           
 
             services.AddAuthApi();
             services.AddConfigProblemDetails();

@@ -47,8 +47,7 @@ namespace Application.Services
             return Result<Order>.Success(builder.Build());
         }
 
-        private async Task<Dictionary<Guid, Product>> LoadProductsAsync(
-            IReadOnlyList<OrderItemRequest> items, CancellationToken ct)
+        private async Task<Dictionary<Guid, Product>> LoadProductsAsync(IReadOnlyList<OrderItemRequest> items, CancellationToken ct)
         {
             var ids = items.Select(item => item.IdProduct).Distinct().ToList();
             var products = await unitOfWork.ProductRepository.GetAllByIds(ids, ct);
