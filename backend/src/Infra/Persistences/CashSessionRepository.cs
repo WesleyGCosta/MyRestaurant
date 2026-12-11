@@ -12,9 +12,9 @@ namespace Infra.Persistences
             await _baseRepository.AddAsync(cashSession);
         }
 
-        public async Task<CashSession?> GetOpenSessionAsync()
+        public async Task<CashSession?> GetOpenSessionAsync(CancellationToken ct = default)
         {
-            return await _baseRepository.GetByIdAsync(Guid.NewGuid());
+            return await _baseRepository.GetAsync(s => s.ClosedBy == null, ct: ct);
         }   
 
         public void Update(CashSession cashSession)

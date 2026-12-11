@@ -1,5 +1,5 @@
 ﻿using Application.Interface;
-using Application.Models.Requests;
+using Application.Models.Requests.Order;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

@@ -10,5 +10,7 @@ namespace Domain.Interfaces
         void Delete(TEntity entity);
         void DeleteRange(IEnumerable<TEntity> entities);
         Task<TEntity?> GetByIdAsync(Guid id, CancellationToken ct = default);
+        Task<TEntity?> GetAsync(Expression<Func<TEntity, bool>> predicate, Expression<Func<TEntity, object>>[]? includes = null, CancellationToken ct = default);
+        Task<IEnumerable<TEntity>> GetListAsync(Expression<Func<TEntity, bool>> predicate, Expression<Func<TEntity, object>>[]? includes = null, CancellationToken ct = default);
     }
 }

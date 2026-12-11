@@ -1,18 +1,18 @@
 ﻿using Domain.Interfaces;
 using Infra.Contexts;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Infra.Persistences
 {
-    internal class UnitOfWork(DataContext dbContext) : IUnitOfWork
+    internal class UnitOfWork(DataContext dbContext, IProductRepository productRepository, IOrderRepository orderRepository, ICashSessionRepository cashSessionRepository) : IUnitOfWork
     {
-        private readonly DataContext _dbContext = dbContext;
 
-        public async Task<int> CommitAsync(CancellationToken ct = default)
-        {
-            return await _dbContext.SaveChangesAsync(ct);
-        }
+        public IProductRepository ProductRepository => productRepository;
+
+        public IOrderRepository OrderRepository => orderRepository;
+
+        public ICashSessionRepository CashSessionRepository => cashSessionRepository;
+
+        public Task<int> CommitAsync(CancellationToken ct = default) =>
+            dbContext.SaveChangesAsync(ct);
     }
 }

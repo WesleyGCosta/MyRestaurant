@@ -25,9 +25,31 @@ namespace Infra.Persistences
             _dbSet.RemoveRange(entities);
         }
 
+        public async Task<TEntity?> GetAsync(Expression<Func<TEntity, bool>> predicate, Expression<Func<TEntity, object>>[]? includes = null, CancellationToken ct = default)
+        {
+            var query = _dbSet.AsQueryable();
+            if (includes is not null)
+            {
+                foreach (var include in includes)
+                    query = query.Include(include);
+            }
+            return await query.FirstOrDefaultAsync(predicate, ct);
+        }
+
         public async Task<TEntity?> GetByIdAsync(Guid id, CancellationToken ct = default)
         {
             return await _dbSet.FindAsync([id], ct);
+        }
+
+        public async Task<IEnumerable<TEntity>> GetListAsync(Expression<Func<TEntity, bool>> predicate, Expression<Func<TEntity, object>>[]? includes = null, CancellationToken ct = default)
+        {
+           var query = _dbSet.AsQueryable();
+            if (includes is not null)
+            {
+                foreach (var include in includes)
+                    query = query.Include(include);
+            }
+            return await query.Where(predicate).ToListAsync(ct);
         }
 
         public TEntity Update(TEntity entity)

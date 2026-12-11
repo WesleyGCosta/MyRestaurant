@@ -10,11 +10,14 @@ namespace Application.Services
 {
     internal class ProductService(IProductRepository productRepository, IProductQuery productQuery, IUnitOfWork unitOfWork) : IProductService
     {
+        private const string ProductNotFoundMessage = "Produto não encontrado";
+
         public async Task<Result<ProductResponse>> ActivateAsync(Guid id, CancellationToken ct = default)
         {
             var product = await productRepository.GetByIdAsync(id, ct);
             if (product is null)
-                return Result<ProductResponse>.Failure("Produto não encontrado");
+                return Result<ProductResponse>.Failure(ProductNotFoundMessage);
+
             product.Activate();
             await unitOfWork.CommitAsync(ct);
             return Result<ProductResponse>.Success(product.ToResponse());
@@ -32,7 +35,7 @@ namespace Application.Services
         {
             var product = await productRepository.GetByIdAsync(id, ct);
             if (product is null)
-                return Result<ProductResponse>.Failure("Produto não encontrado");
+                return Result<ProductResponse>.Failure(ProductNotFoundMessage);
 
             product.Deactivate();
             await unitOfWork.CommitAsync(ct);
@@ -49,7 +52,7 @@ namespace Application.Services
         {
             var product = await productQuery.GetByIdAsync(id, ct);
             return product is null
-                ? Result<ProductResponse>.Failure("Produto não encontrado")
+                ? Result<ProductResponse>.Failure(ProductNotFoundMessage)
                 : Result<ProductResponse>.Success(product);
         }
 
@@ -57,7 +60,7 @@ namespace Application.Services
         {
             var product = await productRepository.GetByIdAsync(id, ct);
             if (product is null)
-                return Result<ProductResponse>.Failure("Produto não encontrado");
+                return Result<ProductResponse>.Failure(ProductNotFoundMessage);
 
             product.Rename(request.Name);
             product.MoveToCategory(request.Category);

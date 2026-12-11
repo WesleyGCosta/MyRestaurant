@@ -16,6 +16,10 @@ namespace Infra.Persistences
             _baseRepository.Delete(product);
         }
 
+        public async Task<IEnumerable<Product>> GetAllByIds(List<Guid> idsProducts, CancellationToken ct)
+        {
+            return await _baseRepository.GetListAsync(p => idsProducts.Contains(p.Id),  ct:ct);
+        }
 
         public async Task<Product?> GetByIdAsync(Guid id, CancellationToken ct = default)
         {

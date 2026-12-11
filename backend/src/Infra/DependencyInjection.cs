@@ -23,6 +23,7 @@ namespace Infra
 
             services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
             services.AddScoped<IIdentityTransactionManager, IdentityTransactionManager>();
+            services.AddScoped<IOrderRepository, OrderRepository>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             services.AddScoped<IdentitySeeder>();

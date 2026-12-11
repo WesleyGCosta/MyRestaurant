@@ -12,6 +12,7 @@ namespace Application
 
             services.AddScoped<ICashSessionService, CashSessionService>();
             services.AddScoped<ITableService, TableService>();
+            services.AddScoped<IOrderService, OrderService>();
             services.AddScoped<IProductService, ProductService>();
 
             return services;
