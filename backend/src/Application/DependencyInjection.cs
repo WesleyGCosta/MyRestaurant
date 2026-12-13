@@ -15,8 +15,10 @@ namespace Application
             services.AddScoped<ITableService, TableService>();
             services.AddScoped<IOrderService, OrderService>();
             services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IPixChargeService, PixChargeService>();
 
 
+            services.AddScoped<IPaymentService, PaymentService>();
             services.AddScoped<IPaymentStrategy, CashPaymentStrategy>();
             services.AddScoped<IPaymentStrategy, PixPaymentStrategy>();
             services.AddScoped<IPaymentStrategy, CreditCardPaymentStrategy>();

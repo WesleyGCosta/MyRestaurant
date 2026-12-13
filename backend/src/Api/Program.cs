@@ -4,6 +4,7 @@ using Application.Settings;
 using Infra;
 using Infra.Contexts;
 using Infra.Seeds;
+using Infra.Settings;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
@@ -13,6 +14,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 builder.Services.AddOptions<JwtSettings>().Bind(builder.Configuration.GetSection(JwtSettings.SectionName)).ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddOptions<MercadoPagoSettings>().Bind(builder.Configuration.GetSection(MercadoPagoSettings.SectionName)).ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddOptions<AdminSeedSettings>().Bind(builder.Configuration.GetSection(AdminSeedSettings.SectionName)).ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddDbContexts(builder.Configuration.GetConnectionString("DefaultConnection")).AddConfigIdentityCore();
 

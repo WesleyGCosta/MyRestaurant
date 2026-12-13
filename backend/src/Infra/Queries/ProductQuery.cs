@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infra.Queries
 {
-    public class ProdutoQuery(DataContext db) : IProductQuery
+    public class ProductQuery(DataContext db) : IProductQuery
     {
         public async Task<IReadOnlyList<ProductResponse>> GetAllAsync(CancellationToken ct = default) =>
             await db.Products
