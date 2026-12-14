@@ -1,4 +1,5 @@
-﻿using Domain.Enums;
+﻿
+using Domain.Enums;
 using Domain.Exceptions;
 using Domain.Parameters;
 using Domain.ValueObjects;
@@ -44,7 +45,6 @@ namespace Domain.Entities
         public void Activate() => Status = ProductStatus.Active;
         public void Deactivate() => Status = ProductStatus.Inactive;
 
-        // Regras (compartilhadas entre construtor e métodos)
         private static string ValidateName(string name)
         {
             if (string.IsNullOrWhiteSpace(name))

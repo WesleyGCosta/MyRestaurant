@@ -7,9 +7,7 @@ using System.Net.Http.Json;
 
 namespace Infra.Gateways.MercadoPago
 {
-    internal sealed class MercadoPagoPixGatewayAdapter(
-        HttpClient httpClient,
-        IOptions<MercadoPagoSettings> options) : IPixGateway
+    internal sealed class MercadoPagoPixGatewayAdapter( HttpClient httpClient, IOptions<MercadoPagoSettings> options) : IPixGateway
     {
         public async Task<Result<PixChargeResponse>> CreateChargeAsync(decimal amount, CancellationToken ct = default)
         {

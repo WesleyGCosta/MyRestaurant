@@ -19,10 +19,13 @@ namespace Application
 
 
             services.AddScoped<IPaymentService, PaymentService>();
+
+
             services.AddScoped<IPaymentStrategy, CashPaymentStrategy>();
             services.AddScoped<IPaymentStrategy, PixPaymentStrategy>();
             services.AddScoped<IPaymentStrategy, CreditCardPaymentStrategy>();
             services.AddScoped<IPaymentStrategy, DebitCardPaymentStrategy>();
+
             return services;
         }
     }
